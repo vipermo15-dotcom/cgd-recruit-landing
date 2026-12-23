@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴퓨터그래픽디자인과 | 서울시 기술교육원 중부캠퍼스</title>
+<meta name="claude:search" content="서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과의 2027년 상반기 모집 랜딩페이지입니다. 3D 망점 물결, 글자 단위로 움직이는 키네틱 제목, 끌어서 넘기는 3D 카드, 뒤집는 박스와 학과 소개 영상으로 학과와 모집 일정을 안내합니다. 크림 바탕에 굵은 먹선과 빨강 포인트의 일러스트 스타일입니다.">
+<meta name="description" content="서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과. AI 에이전트, 콘텐츠 마케팅, 캐릭터 IP를 배우는 디자인 직업교육 과정. 2027년 상반기 모집 안내.">
+<style>
+@font-face{font-family:P;font-weight:400;font-display:swap;src:url(assets/fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:600;font-display:swap;src:url(assets/fonts/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:700;font-display:swap;src:url(assets/fonts/Pretendard-Bold.woff2) format("woff2")}
+/* E4 디자인 값: 크림 배경·먹선·빨강 포인트·망점 웜그레이 */
+:root{--bg:#F4F2EC;--ink:#161412;--body:#33302c;--sub:#6a645d;--accent:#e2553a;--warm:#d9d2c8;--paper:#faf7f1;
+  --blue:#c5d8ff;--green:#bfe8cf;--purple:#e1ccf8;--yellow:#ffe08a;--orange:#fb9a1e;
+  --dots:radial-gradient(rgba(22,20,18,.38) 1.3px,transparent 1.5px) 0 0/9px 9px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:P,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.6;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.kicker{font-weight:700;color:var(--accent);letter-spacing:.02em;margin:0 0 10px}
+h2{font-size:clamp(2.1rem,5.4vw,4.2rem);line-height:1.12;letter-spacing:-.03em;margin:0}
+h2 em,h1 em{font-style:normal;color:var(--accent)}
+.note{font-size:.9rem;color:var(--sub)}
+section{position:relative}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 24px;border:3px solid var(--ink);border-radius:999px;font-weight:700;text-decoration:none;background:var(--paper);transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}
+.btn.main{background:var(--ink);color:#fff}.btn.main:hover{box-shadow:0 6px 0 var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* 상단 */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:3px solid transparent}
+header.solid{background:rgba(244,242,236,.92);backdrop-filter:blur(8px);border-color:var(--ink)}
+header .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{font-weight:700;font-size:1.15rem;text-decoration:none;line-height:1.1}.logo small{display:block;font-size:.7rem;color:var(--sub);font-weight:600}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-weight:700;font-size:.9rem;text-decoration:none;padding:6px 12px;border-radius:999px;border:2px solid transparent}
+nav a:hover{border-color:var(--ink)}
+nav a.cta{background:var(--ink);color:#fff}
+.progress{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent);z-index:60}
+@media(max-width:820px){nav a:not(.cta){display:none}}
+
+/* 1. 히어로: 3D 망점 물결 + 키네틱 타이포 + 3D 기울기 카드 */
+.hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 60px}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.state{display:inline-block;border:3px solid var(--ink);border-radius:999px;background:var(--paper);padding:2px 18px;font-weight:700;margin-bottom:18px}
+.state b{color:var(--accent)}
+h1{font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:1.08;letter-spacing:-.04em;margin:0;perspective:900px}
+h1 .ln{display:block;white-space:nowrap}
+.ch{display:inline-block;transform-origin:50% 100%;animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*32ms + 150ms)}
+.ch.sp{width:.28em}
+@keyframes rise{from{opacity:0;transform:translateY(.55em) rotateX(-85deg)}to{opacity:1;transform:none}}
+.ticker{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:clamp(1.1rem,2vw,1.4rem);font-weight:600}
+.slot{position:relative;display:inline-block;height:1.5em;overflow:hidden;perspective:400px;min-width:9.5em}
+.slot span{position:absolute;left:0;top:0;white-space:nowrap;font-weight:700;color:var(--accent);transform-origin:50% 50% -.6em;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.slot span.out{transform:rotateX(90deg);opacity:0}.slot span.in{transform:rotateX(-90deg);opacity:0}
+.hero .meta{margin-top:18px;color:var(--body);font-weight:600}
+.stage3d{perspective:1200px;height:min(560px,70vw);display:flex;align-items:center;justify-content:center}
+.tilt{position:relative;width:min(380px,78vw);aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .08s linear}
+.layer{position:absolute;inset:0;border:3px solid var(--ink);border-radius:26px}
+.layer.back{background:var(--warm) ;background-image:radial-gradient(rgba(22,20,18,.38) 1.3px,transparent 1.5px);background-size:9px 9px;transform:translateZ(-70px) translate(26px,26px)}
+.layer.mid{background:var(--paper);transform:translateZ(0);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.layer.mid img{width:86%;margin-bottom:6%;mix-blend-mode:multiply}
+.chip{position:absolute;border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;background:var(--paper);white-space:nowrap}
+.chip.c1{left:-6%;top:10%;background:var(--blue);transform:translateZ(90px)}
+.chip.c2{right:-10%;top:36%;background:var(--green);transform:translateZ(130px)}
+.chip.c3{left:-4%;bottom:14%;background:var(--purple);transform:translateZ(110px)}
+.sticker{position:absolute;right:8%;top:-5%;width:92px;height:92px;border-radius:50%;background:var(--accent);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.15;font-size:.95rem;transform:translateZ(160px) rotate(-10deg)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;z-index:1;transform:translateX(-50%);font-size:.8rem;font-weight:700;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-cue i{width:3px;height:36px;background:var(--ink);transform-origin:top;animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 2. 키네틱 띠 */
+.marquee{border-block:3px solid var(--ink);background:var(--ink);color:var(--bg);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:30px -20px}
+.marquee .row{display:flex;white-space:nowrap;will-change:transform}
+.marquee .row span{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:700;letter-spacing:-.03em;padding-right:.6em;line-height:1.15}
+.marquee .row span.o{color:transparent;-webkit-text-stroke:2px var(--bg)}
+.marquee .row span b{color:var(--accent)}
+
+/* 3. 세 갈래 3D 회전 무대 */
+.tracks{padding:110px 0 80px}
+.tracks .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.ring-wrap{perspective:1400px;height:600px;margin-top:30px;overflow:hidden;padding-top:40px;touch-action:pan-y;cursor:grab;user-select:none}
+.ring-wrap:active{cursor:grabbing}
+.ring{position:relative;width:360px;height:520px;margin:0 auto;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border:3px solid var(--ink);border-radius:24px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.face .vh{height:96px;border-bottom:3px solid var(--ink);background:var(--warm);background-image:radial-gradient(rgba(22,20,18,.38) 1.3px,transparent 1.5px);background-size:9px 9px;display:flex;align-items:center;justify-content:center}
+.face .vh span{width:60px;height:60px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);display:grid;place-items:center;font-weight:700;font-size:1.6rem;color:var(--accent)}
+.face .art{height:230px;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--ink)}
+.face .art img{max-height:200px;width:auto;mix-blend-mode:multiply}
+.face .tx{padding:18px 22px}
+.face h3{margin:0;font-size:1.7rem;letter-spacing:-.02em}
+.face p{margin:8px 0 0;color:var(--sub);font-weight:600;font-size:.98rem}
+.face .tag{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:0 10px}
+.ring-ctrl{display:flex;justify-content:center;gap:10px;margin-top:10px;position:relative;z-index:2}
+.ring-ctrl button{font:inherit;font-weight:700;min-width:52px;min-height:48px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);cursor:pointer}
+.ring-ctrl button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media(max-width:600px){.ring{width:280px;height:500px}.ring-wrap{height:560px}}
+
+/* 4. 스크롤 키네틱 (배우고 · 만들고 · 알리고) */
+.kin{height:320vh}
+.kin .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.kin .big{position:absolute;font-size:clamp(4.5rem,17vw,15rem);font-weight:700;letter-spacing:-.06em;line-height:1;white-space:nowrap;will-change:transform,opacity}
+.kin .big.o{color:transparent;-webkit-text-stroke:3px var(--ink)}
+.kin .big em{font-style:normal;color:var(--accent)}
+.kin .num{position:absolute;right:6vw;bottom:8vh;font-size:clamp(1rem,2vw,1.4rem);font-weight:700}
+.kin .num b{font-size:2.6em;color:var(--accent);display:block;line-height:1}
+.kin .cap{position:absolute;left:6vw;bottom:8vh;max-width:420px;font-weight:600;color:var(--body);border-left:8px solid var(--accent);padding-left:18px}
+
+/* 5. 주간 과정 */
+.course{padding:110px 0}
+.rows{margin-top:36px;border-top:3px solid var(--ink)}
+.rowi{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:20px;align-items:center;padding:22px 0;border-bottom:3px solid var(--ink);opacity:0;transform:translateX(-40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rowi.show{opacity:1;transform:none}
+.rowi .n{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:1.4rem}
+.rowi strong{font-size:1.5rem}.rowi span{color:var(--body)}
+@media(max-width:700px){.rowi{grid-template-columns:70px 1fr}.rowi span{grid-column:2}}
+
+/* 6. AI 에이전트 흐름: 뒤집는 E4 박스 */
+.flow{padding:100px 0}
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px;position:relative}
+@media(max-width:900px){.flips{grid-template-columns:repeat(2,1fr)}}
+.flip{perspective:1000px;height:300px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s}
+.flip.show{opacity:1;transform:none}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.flip.on .in{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .in{transform:rotateY(180deg)}}
+.flip .fr,.flip .bk{position:absolute;inset:0;border:3px solid var(--ink);border-radius:22px;background:var(--paper);backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column}
+.flip .fr .vh{height:96px;border-bottom:3px solid var(--ink);background:var(--warm);background-image:radial-gradient(rgba(22,20,18,.38) 1.3px,transparent 1.5px);background-size:9px 9px;display:flex;align-items:center;justify-content:center}
+.flip .fr .vh span{width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);display:grid;place-items:center;font-weight:700;font-size:1.5rem;color:var(--accent)}
+.flip .fr h3{margin:0;padding:20px 22px 0;font-size:1.6rem}
+.flip .fr small{padding:6px 22px;color:var(--sub);font-weight:600}
+.flip .bk{transform:rotateY(180deg);background:var(--ink);color:var(--bg);padding:26px 24px;justify-content:center}
+.flip .bk b{color:var(--accent);font-size:1.1rem}
+.flip .bk p{font-size:1.25rem;font-weight:600;margin:10px 0 0}
+.wire{position:absolute;left:0;top:48px;width:100%;height:4px;pointer-events:none;z-index:-1}
+.wire path{stroke:var(--accent);stroke-width:4;fill:none;stroke-dasharray:10 10}
+.memo{margin-top:30px;max-width:620px;font-size:1.3rem;font-weight:700;border-left:8px solid var(--accent);padding-left:20px}
+
+/* 7. 영상 */
+.video{padding:100px 0;background:var(--ink);color:var(--bg)}
+.video .note{color:#bdb6ad}
+.vgrid{display:grid;grid-template-columns:1fr 300px;gap:28px;margin-top:34px;align-items:start}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}.vgrid .short{max-width:300px}}
+.vgrid video{width:100%;display:block;border:3px solid var(--bg);border-radius:18px;background:#000}
+.vgrid .main video{aspect-ratio:16/9}.vgrid .short video{aspect-ratio:9/16}
+.vgrid figcaption{margin-top:10px;font-weight:700}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chap button{font:inherit;font-weight:700;min-height:42px;padding:4px 14px;border:2px solid var(--bg);border-radius:999px;background:transparent;color:var(--bg);cursor:pointer}
+.chap button:hover,.chap button:focus-visible{background:var(--bg);color:var(--ink)}
+
+/* 8. 모집 안내 */
+.apply{padding:110px 0}
+.apply .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media(max-width:860px){.apply .grid{grid-template-columns:1fr}}
+.tbl{border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--paper);margin-top:30px}
+.tbl div{display:grid;grid-template-columns:150px 1fr;border-bottom:2px solid var(--ink)}
+.tbl div:last-child{border-bottom:0}
+.tbl dt{padding:16px 18px;font-weight:700;background:var(--warm);background-image:radial-gradient(rgba(22,20,18,.38) 1.3px,transparent 1.5px);background-size:9px 9px;border-right:2px solid var(--ink)}
+.tbl dd{margin:0;padding:16px 18px;font-weight:600}
+.tbl dl{margin:0}
+.count{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.count div{border:3px solid var(--ink);border-radius:16px;background:var(--paper);padding:8px 14px;min-width:84px;text-align:center}
+.count b{display:block;font-size:2rem;line-height:1.1}.count small{font-weight:700;color:var(--sub)}
+.apply img.float{animation:float 5s ease-in-out infinite;mix-blend-mode:multiply;max-height:460px;margin:auto}
+@keyframes float{50%{transform:translateY(-14px) rotate(-1deg)}}
+
+/* 9. FAQ */
+.faq{padding:90px 0}
+.faq details{border:3px solid var(--ink);border-radius:18px;background:var(--paper);margin-top:14px;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.6rem;line-height:1;transition:transform .3s;color:var(--accent)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 22px 20px;color:var(--body)}
+
+/* 10. 채널 */
+.channels{padding:80px 0 100px}
+.ch-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;padding:0;list-style:none}
+@media(max-width:760px){.ch-list{grid-template-columns:1fr}}
+.ch-list a{display:flex;justify-content:space-between;align-items:center;border:3px solid var(--ink);border-radius:18px;background:var(--paper);padding:18px 20px;text-decoration:none;font-weight:700;transition:transform .25s,background .25s}
+.ch-list a:hover{transform:translateY(-4px) rotate(-.6deg);background:var(--yellow)}
+.ch-list a small{color:var(--sub);font-weight:600;display:block}
+.ch-list a i{font-style:normal;font-size:1.4rem}
+
+footer{border-top:3px solid var(--ink);padding:26px 0 40px;font-size:.88rem;color:var(--sub)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+/* 등장 */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;transform:none}
+
+/* 모바일 히어로 (기본 규칙 뒤에 둔다) */
+@media(max-width:900px){.stage3d{height:auto;padding:90px 0 30px}.tilt{width:min(280px,66vw)}.chip{font-size:.85rem}.sticker{transform:translateZ(50px) rotate(-10deg);width:76px;height:76px;font-size:.8rem;top:-8%}.chip.c2{transform:translateZ(60px);right:-14%}.chip.c1,.chip.c3{transform:translateZ(50px)}.scroll-cue{display:none}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .ch,.reveal,.rowi,.flip{opacity:1!important;transform:none!important}
+  .kin{height:auto}.kin .stick{position:relative;height:auto;flex-direction:column;padding:80px 0;gap:10px}
+  .kin .big{position:relative;font-size:clamp(3rem,10vw,7rem)}.kin .num,.kin .cap{position:relative;left:auto;right:auto;bottom:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="progress" aria-hidden="true"></div>
+<header id="hd"><div class="wrap bar">
+  <a class="logo" href="#top">컴퓨터그래픽디자인과<small>서울시 기술교육원 중부캠퍼스</small></a>
+  <nav aria-label="주 메뉴"><a href="#tracks">세 갈래</a><a href="#course">주간 과정</a><a href="#flow">AI 에이전트</a><a href="#video">영상</a><a href="#faq">FAQ</a><a class="cta" href="#apply">모집 안내</a></nav>
+</div></header>
+
+<main id="main">
+<!-- 1 -->
+<section class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="state" data-pre="&lt;b&gt;1월 4일&lt;/b&gt; 모집 시작" data-open="2027년 상반기 &lt;b&gt;모집 중&lt;/b&gt;" data-post="2027년 상반기 모집 &lt;b&gt;마감&lt;/b&gt;">2027년 상반기 모집</p>
+      <h1 aria-label="에이전트로 일하고, 콘텐츠로 알리고, 캐릭터를 IP로.">
+        <span class="ln" data-split>에이전트로 일하고,</span>
+        <span class="ln" data-split>콘텐츠로 알리고,</span>
+        <span class="ln" data-split data-em>캐릭터를 IP로.</span>
+      </h1>
+      <p class="ticker" aria-live="off">지금 배우는 것 <span class="slot" id="slot"><span>AI 에이전트</span></span></p>
+      <p class="meta">15세 이상 서울시민 · 주간 5개월 · 야간 6개월 · 직업교육 과정<br><span data-pre="모집 기간 1월 4일 ~ 2월 19일 (통합 홈페이지 안내)" data-open="모집 기간 1월 4일 ~ 2월 19일 (통합 홈페이지 안내)" data-post="모집이 마감됐습니다. 다음 일정은 공식 안내를 확인해 주세요.">모집 기간 1월 4일 ~ 2월 19일 (통합 홈페이지 안내)</span></p>
+      <div class="btns"><a class="btn main" href="#apply">모집 안내 보기</a><a class="btn" href="#video">90초 영상</a></div>
+    </div>
+    <div class="stage3d" id="stage" aria-hidden="true">
+      <div class="tilt" id="tilt">
+        <div class="layer back"></div>
+        <div class="layer mid"><img src="art/hero.webp" alt=""></div>
+        <span class="chip c1">AI 에이전트</span>
+        <span class="chip c2">콘텐츠 마케팅</span>
+        <span class="chip c3">캐릭터 IP</span>
+        <span class="sticker">2027<br>상반기</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">스크롤<i></i></div>
+</section>
+
+<!-- 2 -->
+<div class="marquee" aria-hidden="true">
+  <div class="row" data-speed="1"><span>AI 에이전트</span><span class="o">콘텐츠 마케팅</span><span>캐릭터 <b>IP</b></span><span class="o">브랜드 디자인</span><span>SNS 숏폼</span><span class="o">UX/UI 랜딩</span></div>
+  <div class="row" data-speed="-1"><span class="o">아이디어를 디자인으로</span><span>디자인을 <b>실무로</b></span><span class="o">판단은 사람이</span><span>반복은 흐름으로</span></div>
+</div>
+
+<!-- 3 -->
+<section class="tracks" id="tracks">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="kicker">01 · 세 갈래</p><h2>끌어서 돌려 보는<br><em>세 가지 배움</em></h2></div>
+    <p class="note" style="max-width:340px">카드를 좌우로 끌거나 아래 번호를 누르면 돌아갑니다. 키보드 ← → 로도 움직일 수 있습니다.</p></div>
+    <div class="ring-wrap" id="ringWrap" tabindex="0" role="region" aria-roledescription="회전 카드" aria-label="세 가지 배움 회전 카드">
+      <div class="ring" id="ring">
+        <article class="face" aria-label="1 AI 에이전트"><div class="vh"><span>1</span></div><div class="art"><img src="art/agent.webp" alt="작은 로봇의 도움을 받아 그림을 고르는 사람 일러스트"></div><div class="tx"><h3>AI 에이전트</h3><p>광고 콘텐츠를 에이전트로 만들고, 판단은 사람이 합니다.</p><span class="tag">주간</span></div></article>
+        <article class="face" aria-label="2 콘텐츠 마케팅"><div class="vh"><span>2</span></div><div class="art"><img src="art/marketing.webp" alt="캐릭터 상품 시안을 붙여 놓고 살펴보는 사람 일러스트"></div><div class="tx"><h3>콘텐츠 마케팅</h3><p>누구에게 무엇을 말할지 기획하고, 만들고, 올려서 반응을 확인합니다.</p><span class="tag">주간</span></div></article>
+        <article class="face" aria-label="3 캐릭터 IP"><div class="vh"><span>3</span></div><div class="art"><img src="art/ip.webp" alt="고양이 캐릭터를 넣은 가방, 컵, 열쇠고리 일러스트"></div><div class="tx"><h3>캐릭터 IP</h3><p>캐릭터 기획·개발·응용, 이모티콘·굿즈 디자인. 야간 과정의 중심입니다.</p><span class="tag">야간 중심 · 주간 굿즈</span></div></article>
+      </div>
+    </div>
+    <div class="ring-ctrl" role="group" aria-label="카드 선택">
+      <button type="button" data-go="0" aria-pressed="true">1</button><button type="button" data-go="1" aria-pressed="false">2</button><button type="button" data-go="2" aria-pressed="false">3</button>
+    </div>
+    <p class="sr-only" id="ringLive" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="kin" id="kin" aria-label="아이디어를 디자인으로, 디자인을 실무로">
+  <div class="stick">
+    <div class="big" data-k="0">배우고</div>
+    <div class="big o" data-k="1">만들고</div>
+    <div class="big" data-k="2"><em>알리고</em></div>
+    <p class="cap">아이디어를 디자인으로, 디자인을 실무로. 배운 것을 직접 만들고, 채널에 올려 확인합니다.</p>
+    <p class="num" aria-hidden="true"><b id="kinNum">01</b>/ 03</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="course" id="course">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">02 · 주간 과정</p><h2>디자인 기본기부터<br><em>AI 자동화</em>까지</h2></div>
+    <div class="rows">
+      <div class="rowi"><div class="n" style="background:var(--blue)">1</div><strong>디자인 기초</strong><span>색채·타이포그래피·레이아웃, 일러스트레이터(로고·아이콘), 포토샵(합성·보정)</span></div>
+      <div class="rowi"><div class="n" style="background:var(--green)">2</div><strong>브랜드·광고 디자인</strong><span>브랜드 기획, 로고·패키지·브랜드 가이드, 배너·포스터·상세페이지</span></div>
+      <div class="rowi"><div class="n" style="background:var(--purple)">3</div><strong>디지털 콘텐츠</strong><span>생성형 AI 광고, SNS 숏폼, UX/UI 랜딩페이지, 캐릭터 IP·굿즈</span></div>
+      <div class="rowi"><div class="n" style="background:var(--yellow)">4</div><strong>AI 자동화와 취업 준비</strong><span>AI 에이전트 실무, 산학협력 프로젝트, 취업 포트폴리오</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="flow" id="flow">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">03 · AI 에이전트</p><h2>광고 콘텐츠를<br><em>에이전트로</em> 만듭니다</h2></div>
+    <div class="flips">
+      <svg class="wire" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 H100"/></svg>
+      <button class="flip" type="button" aria-label="1 맡길 일 정하기: 반복 작업과 사람이 할 일을 나눕니다."><div class="in"><div class="fr"><div class="vh"><span>1</span></div><h3>맡길 일 정하기</h3><small>눌러서 뒤집기</small></div><div class="bk"><b>01</b><p>반복 작업과 사람이 할 일을 나눕니다.</p></div></div></button>
+      <button class="flip" type="button" aria-label="2 흐름 만들기: 자료 정리, 초안, 시안을 순서대로 잇습니다."><div class="in"><div class="fr"><div class="vh"><span>2</span></div><h3>흐름 만들기</h3><small>눌러서 뒤집기</small></div><div class="bk"><b>02</b><p>자료 정리, 초안, 시안을 순서대로 잇습니다.</p></div></div></button>
+      <button class="flip" type="button" aria-label="3 사람이 검수: 사실, 저작권, 표현을 확인합니다."><div class="in"><div class="fr"><div class="vh"><span>3</span></div><h3>사람이 검수</h3><small>눌러서 뒤집기</small></div><div class="bk"><b>03</b><p>사실, 저작권, 표현을 확인합니다.</p></div></div></button>
+      <button class="flip" type="button" aria-label="4 게시와 개선: 결과를 기록해 다음 흐름을 고칩니다."><div class="in"><div class="fr"><div class="vh"><span>4</span></div><h3>게시와 개선</h3><small>눌러서 뒤집기</small></div><div class="bk"><b>04</b><p>결과를 기록해 다음 흐름을 고칩니다.</p></div></div></button>
+    </div>
+    <p class="memo reveal">반복되는 일은 흐름으로 잇고, 판단은 사람이 합니다.</p>
+    <p class="note">작업 흐름을 설명하기 위한 예시입니다.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="video" id="video">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">04 · 학과 소개 영상</p><h2>90초 본편과<br><em>30초 숏폼</em></h2></div>
+    <div class="vgrid">
+      <figure class="main" style="margin:0"><video id="promo" controls playsinline preload="metadata" poster="media/poster.jpg" src="media/promo_jan_90s_narration.mp4"></video>
+        <figcaption>90초 본편 · 나레이션·배경음악·효과음</figcaption>
+        <div class="chap" role="group" aria-label="영상 구간 이동"><button type="button" data-t="0">소개</button><button type="button" data-t="9">배우는 것</button><button type="button" data-t="26">AI 에이전트</button><button type="button" data-t="46">콘텐츠 마케팅</button><button type="button" data-t="62">캐릭터 IP</button><button type="button" data-t="76">모집 안내</button></div></figure>
+      <figure class="short" style="margin:0"><video controls playsinline preload="metadata" poster="media/poster_short.jpg" src="media/short_jan_30s_9x16.mp4" aria-label="30초 세로 숏폼 영상"></video><figcaption>30초 세로 숏폼</figcaption></figure>
+    </div>
+    <p class="note" style="margin-top:18px">소리가 나오는 영상입니다. 화면 글자에 나레이션 내용이 함께 나옵니다. 이미지·나레이션·음악은 AI 도구로 제작했습니다.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="apply" id="apply">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">05 · 모집 안내</p>
+      <h2 data-pre="1월 4일<br>&lt;em&gt;모집 시작&lt;/em&gt;" data-open="지금<br>&lt;em&gt;모집 중입니다&lt;/em&gt;" data-post="다음 일정은<br>&lt;em&gt;공식 안내로&lt;/em&gt;">2027년 상반기<br><em>모집 안내</em></h2>
+      <div class="count" id="count" aria-live="off" hidden><div><b id="cd">0</b><small>일</small></div><div><b id="ch">0</b><small>시간</small></div><div><b id="cm">0</b><small>분</small></div><p class="note" id="cdLabel" style="align-self:center;margin:0"></p></div>
+      <div class="tbl"><dl>
+        <div><dt>과정</dt><dd>주간 5개월 · 야간 6개월</dd></div>
+        <div><dt>인원</dt><dd>주간·야간 각 30명</dd></div>
+        <div><dt>대상</dt><dd>15세 이상 서울시민 (모집공고일 기준 서울시 주민등록)</dd></div>
+        <div><dt>교육</dt><dd>직업교육 과정 (비용·지원 내용은 모집 공고 확인)</dd></div>
+        <div><dt>예약접수</dt><dd>11월 20일부터 12월 31일까지 (마감)</dd></div>
+        <div><dt>상반기 모집</dt><dd data-pre="1월 4일부터 2월 19일까지 (통합 홈페이지 안내)" data-open="1월 4일부터 2월 19일까지 (통합 홈페이지 안내)" data-post="모집 마감. 공식 안내를 확인해 주세요.">1월 4일부터 2월 19일까지 (통합 홈페이지 안내)</dd></div>
+        <div><dt>면접·발표</dt><dd>2027년 2월 예정</dd></div>
+        <div><dt>개강</dt><dd>2027년 3월 2일 개강 예정</dd></div>
+      </dl></div>
+      <div class="btns"><a class="btn main" href="https://jb.seoultechedu.kr/apply.php" target="_blank" rel="noopener noreferrer">공식 접수 페이지<span class="sr-only"> 새 창</span> ↗</a><a class="btn" href="tel:023615936">학과 문의 02-361-5936~7</a></div>
+      <p class="note">최종 조건과 일정은 공식 모집 공고를 확인해 주세요.</p>
+    </div>
+    <img class="float" src="art/apply.webp" alt="노트북으로 안내를 찾아보는 사람 일러스트">
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">06 · 자주 하는 질문</p><h2>면접 전에<br><em>가장 많이 묻는 것</em></h2></div>
+    <details><summary>교육원에서는 무엇을 지원하나요?</summary><p>서울시 기술교육원의 직업교육 과정입니다. 비용과 지원 내용은 모집 공고를 확인하거나 학과(02-361-5936~7)로 문의해 주세요.</p></details>
+    <details><summary>누가 지원할 수 있나요? 직장인이나 학생도 되나요?</summary><p>모집공고일 현재 서울시에 주민등록이 된 15세 이상이면 지원할 수 있습니다. 직장인과 학생도 지원할 수 있지만 출석률이 부족하면 수료할 수 없습니다.</p></details>
+    <details><summary>원서접수는 언제, 어떻게 하나요?</summary><p>2027년 예약접수(11월 20일~12월 31일)는 마감됐습니다. 통합 홈페이지에는 상반기 모집 기간이 2027년 1월 4일부터 2월 19일까지로 안내돼 있습니다. 공식 접수 페이지에서 접수하고, 중부캠퍼스 본관 1층 행정실에서 방문 접수도 가능합니다.</p></details>
+    <details><summary>선발은 어떻게 하나요?</summary><p>서류(자기소개서) 50점과 면접 50점으로 선발합니다. 자기소개서, 지망 학과에 대한 이해도, 수료 후 취업·창업 의지, 배우고자 하는 의지 등을 봅니다. 면접과 합격자 발표는 2027년 2월 예정입니다.</p></details>
+    <details><summary>수업 시간은 어떻게 되나요?</summary><p>주간 5개월 과정은 3월~7월, 월~금 오전 9시부터 오후 4시 30분까지입니다. 야간 6개월 과정은 3월~8월, 월~금 오후 6시 30분부터 9시 40분까지입니다.</p></details>
+    <details><summary>디자인을 처음 배워도 지원할 수 있나요?</summary><p>지원 자격에 디자인 경력 조건은 안내돼 있지 않습니다. 선발에서는 학과에 대한 이해와 배우려는 의지를 봅니다.</p></details>
+    <details><summary>어떤 자격증을 준비하나요?</summary><p>학과에서 안내하는 관련 자격은 컴퓨터그래픽기능사, 전자출판기능사, GTQ(포토샵·일러스트·인디자인)입니다. 자격 취득을 보장한다는 뜻은 아닙니다.</p></details>
+    <p class="note" style="margin-top:16px">서울시 기술교육원 홈페이지와 학과 안내를 바탕으로 2026년 12월 15일에 정리하고 12월 24일에 갱신했습니다.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="channels" id="channels">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">07 · 채널</p><h2>학과 소식을<br><em>이어서</em> 만나세요</h2></div>
+    <ul class="ch-list">
+      <li><a href="https://www.instagram.com/jbedu_cg" target="_blank" rel="noopener noreferrer"><span>Instagram<small>컴퓨터그래픽디자인과 중부캠퍼스</small></span><i aria-hidden="true">↗</i><span class="sr-only">새 창</span></a></li>
+      <li><a href="https://www.youtube.com/@jbedu_cg" target="_blank" rel="noopener noreferrer"><span>YouTube<small>컴퓨터그래픽디자인과 중부캠퍼스</small></span><i aria-hidden="true">↗</i><span class="sr-only">새 창</span></a></li>
+      <li><a href="https://blog.naver.com/appletree_99" target="_blank" rel="noopener noreferrer"><span>네이버 블로그<small>컴퓨터그래픽디자인과 중부캠퍼스</small></span><i aria-hidden="true">↗</i><span class="sr-only">새 창</span></a></li>
+      <li><a href="https://www.threads.net/@jbedu_cg" target="_blank" rel="noopener noreferrer"><span>Threads<small>컴퓨터그래픽디자인과 중부캠퍼스</small></span><i aria-hidden="true">↗</i><span class="sr-only">새 창</span></a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61596672213833" target="_blank" rel="noopener noreferrer"><span>Facebook<small>컴퓨터그래픽디자인과 중부캠퍼스</small></span><i aria-hidden="true">↗</i><span class="sr-only">새 창</span></a></li>
+      <li><a href="https://www.linkedin.com/in/jbeducg" target="_blank" rel="noopener noreferrer"><span>LinkedIn<small>몽쌤 · Mentor Mongee · 개인 프로필</small></span><i aria-hidden="true">↗</i><span class="sr-only">새 창</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 서울시 기술교육원 중부캠퍼스 · 서울시 용산구 한남대로 136</span><span>이미지·나레이션·음악은 AI 도구로 제작했습니다</span><span>Design by Claude</span></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* 모집 상태(KST): 1/4 이전 pre, 1/4~2/19 open, 이후 post (통합 홈페이지 안내 기준) */
+  const now = Date.now(), T0 = Date.parse('2027-01-04T00:00:00+09:00'), T1 = Date.parse('2027-02-20T00:00:00+09:00');
+  const state = now < T0 ? 'pre' : now < T1 ? 'open' : 'post';
+  $$('[data-pre]').forEach(el => { el.innerHTML = el.dataset[state]; });
+  /* 남은 시간: 시작 전엔 시작까지, 모집 중엔 마감까지 */
+  if (state !== 'post') {
+    const target = state === 'pre' ? T0 : T1, box = $('#count');
+    $('#cdLabel').textContent = state === 'pre' ? '모집 시작까지' : '모집 마감까지 (2월 19일)';
+    box.hidden = false;
+    const tick = () => { let s = Math.max(0, (target - Date.now()) / 1000);
+      $('#cd').textContent = Math.floor(s / 86400); $('#ch').textContent = Math.floor(s % 86400 / 3600); $('#cm').textContent = Math.floor(s % 3600 / 60); };
+    tick(); setInterval(tick, 30000);
+  }
+
+  /* 키네틱 제목: 글자 단위로 나눠 3D로 세운다 */
+  let i = 0;
+  $$('[data-split]').forEach(ln => {
+    const txt = ln.textContent; ln.textContent = ''; ln.setAttribute('aria-hidden', 'true');
+    [...txt].forEach(c => { const s = document.createElement('span'); s.className = 'ch' + (c === ' ' ? ' sp' : ''); s.style.setProperty('--i', i++); s.textContent = c === ' ' ? ' ' : c; if (ln.hasAttribute('data-em')) s.style.color = 'var(--accent)'; ln.appendChild(s); });
+  });
+
+  /* 돌아가는 단어 */
+  const words = ['AI 에이전트', '콘텐츠 마케팅', '캐릭터 IP', '브랜드 디자인', 'SNS 숏폼'], slot = $('#slot');
+  if (!reduce) { let w = 0; setInterval(() => {
+    const cur = slot.querySelector('span'); w = (w + 1) % words.length;
+    const nx = document.createElement('span'); nx.className = 'in'; nx.textContent = words[w]; slot.appendChild(nx);
+    requestAnimationFrame(() => { cur.classList.add('out'); nx.classList.remove('in'); });
+    setTimeout(() => cur.remove(), 650);
+  }, 2200); }
+
+  /* 3D 망점 물결 (E4 망점을 원근 평면 위에 깔고 시간·포인터로 출렁이게) */
+  const cv = $('#field'), cx = cv.getContext('2d'); let W, H, DPR, mx = 0, my = 0, tmx = 0, tmy = 0, run = true;
+  const size = () => { DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+  size(); addEventListener('resize', size);
+  addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; }, { passive: true });
+  const draw = t => {
+    mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+    cx.clearRect(0, 0, W, H);
+    const cols = 64, rows = 34, S = 34, f = 520, camY = 190 + my * 60, horizon = H * .34;
+    for (let j = rows; j > 0; j--) {
+      const Z = j * S + 40;
+      for (let k = 0; k < cols; k++) {
+        const X = (k - cols / 2) * S + mx * 180;
+        const d = Math.hypot(X - mx * 400, Z - 500);
+        const Y = camY + Math.sin(d / 70 - t / 900) * 26 + Math.cos(X / 160 + t / 1400) * 14;
+        const sx = W / 2 + X * f / Z, sy = horizon + Y * f / Z;
+        if (sx < -10 || sx > W + 10 || sy > H + 10) continue;
+        const r = Math.max(.4, (2.2 + Math.sin(d / 50 - t / 600) * 1.2) * f / Z / 2.4);
+        cx.globalAlpha = Math.min(.5, 90 / Z);
+        cx.fillStyle = (Math.abs(Math.sin(d / 70 - t / 900)) > .985) ? '#e2553a' : '#161412';
+        cx.beginPath(); cx.arc(sx, sy, r, 0, 6.283); cx.fill();
+      }
+    }
+    cx.globalAlpha = 1;
+  };
+  const loop = t => { if (run) draw(t); requestAnimationFrame(loop); };
+  if (reduce) draw(0); else requestAnimationFrame(loop);
+  new IntersectionObserver(([e]) => { run = e.isIntersecting; }).observe($('.hero'));
+
+  /* 3D 기울기 카드 */
+  const tilt = $('#tilt');
+  const tiltLoop = () => { if (run) tilt.style.transform = `rotateY(${mx * 26}deg) rotateX(${-my * 20}deg) translateZ(0)`; requestAnimationFrame(tiltLoop); };
+  if (!reduce) tiltLoop();
+
+  /* 스크롤 진행 막대 · 상단 고정 */
+  const prog = $('.progress'), hd = $('#hd');
+  /* 키네틱 띠: 스크롤 속도에 따라 빨라진다 */
+  const rowsM = $$('.marquee .row'); rowsM.forEach(r => { r.innerHTML += r.innerHTML; r._x = 0; });
+  let lastY = scrollY, vel = 0;
+  /* 스크롤 키네틱 */
+  const kin = $('#kin'), bigs = $$('.kin .big'), kinNum = $('#kinNum');
+  const frame = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    hd.classList.toggle('solid', y > 40);
+    vel += ((y - lastY) - vel) * .1; lastY = y;
+    if (!reduce) {
+      rowsM.forEach(r => { const half = r.scrollWidth / 2; r._x -= (1.1 + Math.abs(vel) * .35) * (+r.dataset.speed); if (r._x < -half) r._x += half; if (r._x > 0) r._x -= half; r.style.transform = `translateX(${r._x}px)`; });
+      const rect = kin.getBoundingClientRect(), p = Math.min(1, Math.max(0, -rect.top / (rect.height - innerHeight)));
+      bigs.forEach((b, k) => {
+        const c = (k + .5) / 3, dlt = (p - c) * 3;            /* -1.5 ~ 1.5 */
+        const o = Math.max(0, 1 - Math.abs(dlt) * 1.4);
+        b.style.opacity = o;
+        b.style.transform = `perspective(900px) translate3d(${dlt * -30}vw,0,${-Math.abs(dlt) * 400}px) rotateY(${dlt * 35}deg) scale(${1 + (1 - Math.abs(dlt)) * .08})`;
+      });
+      kinNum.textContent = '0' + Math.min(3, Math.floor(p * 3) + 1);
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  /* 등장 */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .2 });
+  $$('.reveal').forEach(el => io.observe(el));
+  $$('.rowi').forEach((el, k) => { el.style.transitionDelay = k * 120 + 'ms'; io.observe(el); });
+  $$('.flip').forEach((el, k) => { el.style.transitionDelay = k * 140 + 'ms'; io.observe(el); el.addEventListener('click', () => el.classList.toggle('on')); });
+
+  /* 세 갈래 3D 커버플로: 끌기·관성·맞춤, 번호 버튼, 화살표 키, 쉬면 자동으로 넘김 */
+  const ring = $('#ring'), wrap = $('#ringWrap'), faces = $$('.face', ring), btns = $$('.ring-ctrl button'), live = $('#ringLive');
+  const names = ['AI 에이전트', '콘텐츠 마케팅', '캐릭터 IP'], N = faces.length;
+  let idx = 0, vI = 0, drag = false, sx0 = 0, i0 = 0, target = null, idle = 0, hover = false, lastCur = -1;
+  const step = () => Math.min(320, wrap.clientWidth * .32);
+  const place = () => {
+    const st = step();
+    faces.forEach((f, k) => {
+      const d = k - idx, a = Math.abs(d);
+      f.style.transform = `translateX(${d * st}px) translateZ(${-a * 240}px) rotateY(${-d * 38}deg)`;
+      f.style.opacity = Math.max(.25, 1 - a * .38);
+      f.style.zIndex = 10 - Math.round(a * 3);
+      f.setAttribute('aria-hidden', a < .5 ? 'false' : 'true');
+    });
+    const cur = Math.round(idx);
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', k === cur));
+    if (cur !== lastCur) { live.textContent = `${cur + 1}번 ${names[cur]}`; lastCur = cur; }
+  };
+  const clamp = x => Math.max(0, Math.min(N - 1, x));
+  const ringLoop = () => {
+    if (!drag) {
+      if (target !== null) { idx += (target - idx) * .12; if (Math.abs(target - idx) < .002) { idx = target; target = null; } }
+      else if (Math.abs(vI) > .002) { idx = clamp(idx + vI); vI *= .9; if (Math.abs(vI) <= .002) target = Math.round(idx); }
+      else if (!reduce && !hover && ++idle > 270) { target = (Math.round(idx) + 1) % N; idle = 0; }
+    }
+    place(); requestAnimationFrame(ringLoop);
+  };
+  ringLoop();
+  wrap.addEventListener('pointerdown', e => { drag = true; sx0 = e.clientX; i0 = idx; vI = 0; target = null; idle = 0; wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; const ni = clamp(i0 - (e.clientX - sx0) / step()); vI = ni - idx; idx = ni; });
+  const end = () => { if (!drag) return; drag = false; if (Math.abs(vI) < .01) target = Math.round(idx); };
+  wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
+  wrap.addEventListener('mouseenter', () => hover = true); wrap.addEventListener('mouseleave', () => { hover = false; idle = 0; });
+  wrap.addEventListener('focusin', () => hover = true); wrap.addEventListener('focusout', () => hover = false);
+  wrap.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); target = clamp(Math.round(idx) + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  btns.forEach(b => b.addEventListener('click', () => { idle = 0; target = +b.dataset.go; }));
+  faces.forEach((f, k) => f.addEventListener('click', () => { if (Math.abs(vI) < .01) target = k; }));
+
+  /* 영상 구간 이동 */
+  const v = $('#promo');
+  $$('.chap button').forEach(b => b.addEventListener('click', () => { v.currentTime = +b.dataset.t; v.play(); }));
+})();
+</script>
+</body>
+</html>
