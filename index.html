@@ -178,7 +178,7 @@ details[open] summary,summary:hover{color:var(--red)}
 <body><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header id="mast"><div class="wrap"><a class="brand" href="#main"><svg class="cgdMark" viewBox="0 0 145 48" role="img" aria-label="CGD" fill="#2345ED" fill-rule="evenodd"><path d="M45 15 33 19A10.6 10.6 0 1 0 33 29L45 33A23 23 0 1 1 45 15Z"/><path d="M92 14 80 19A11 11 0 1 0 80.8 30H70V21H94V24A23.5 23.5 0 1 1 92 14Z"/><path d="M98 1H119C152 1 152 47 119 47H98ZM111 13V35H118C134 35 134 13 118 13Z"/></svg><span>컴퓨터그래픽디자인과<small>서울시 기술교육원 중부캠퍼스</small></span></a>
 <nav aria-label="주 메뉴"><a href="#features">교육과정</a><a href="#apply">모집 안내</a><a href="#faq">FAQ</a></nav>
-<a class="go" href="https://jb.seoultechedu.kr/apply.php" target="_blank" rel="noopener">원서접수 ↗</a></div></header>
+<a class="go" href="https://jb.seoultechedu.kr/apply.php" target="_blank" rel="noopener">접수 일정 확인 ↗</a></div></header>
 <main id="main"><section id="top" class="iso"><div class="wrap"><div class="show">
 <div class="words"><div class="season"><i></i>2027 상반기 모집 예정　 01.04 — 02.19</div>
 <h1>상상을 그려요.<span>디자인으로.</span></h1>
@@ -236,37 +236,6 @@ all.forEach(e=>{e.addEventListener('pointerenter',ev=>ev.pointerType==='mouse'&&
 <script>
 (() => {
 })();
-/* Local verification adapter. Replace with an approved analytics provider before publication. */
-(() => {
-  const key = 'cgd_analytics_events';
-  const params = new URLSearchParams(location.search);
-  const utm = Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].filter(k => params.has(k)).map(k => [k, params.get(k)]));
-  if (utm.utm_source === 'naver') utm.utm_source = 'naver_blog';
-  try { if (Object.keys(utm).length && !sessionStorage.getItem('cgd_utm')) sessionStorage.setItem('cgd_utm', JSON.stringify(utm)); } catch (_) {}
-  function record(event, details = {}) {
-    let attribution = utm;
-    try { attribution = JSON.parse(sessionStorage.getItem('cgd_utm')) || utm; } catch (_) {}
-    const entry = {event, ...details, ...attribution, timestamp: new Date().toISOString()};
-    try { const events = JSON.parse(localStorage.getItem(key) || '[]'); events.push(entry); localStorage.setItem(key, JSON.stringify(events.slice(-500))); } catch (_) {}
-    window.dispatchEvent(new CustomEvent('cgd:analytics', {detail: entry}));
-  }
-  function track(e) {
-    const el = e.target.closest('[data-event]');
-    if (el) record(el.dataset.event, {channel: el.dataset.channel || null, location: el.dataset.location, destination: el.dataset.destination || null});
-  }
-  record('page_view');
-  document.addEventListener('click', track);
-  document.addEventListener('auxclick', e => { if (e.button === 1) track(e); });
-  if ('IntersectionObserver' in window) {
-    const timers = new Map();
-    const observer = new IntersectionObserver(entries => entries.forEach(({target, intersectionRatio}) => {
-      if (intersectionRatio < .25) { clearTimeout(timers.get(target)); timers.delete(target); return; }
-      if (!timers.has(target)) timers.set(target, setTimeout(() => { record('section_view', {section: target.dataset.observe}); observer.unobserve(target); }, 1000));
-    }), {threshold: [0, .25]});
-    document.querySelectorAll('[data-observe]').forEach(el => observer.observe(el));
-  }
-})();
-
 </script><script>(()=>{
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const list=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -320,4 +289,4 @@ const num=el.querySelector('.num');if(num)enter(num,'rotate(-40deg) scale(.5)',i
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!calm.matches)d.querySelectorAll('p').forEach(p=>enter(p,'translateY(-8px)',0,350))}));
 calm.addEventListener('change',()=>tracks.forEach((tr,el)=>tr.loops.forEach(a=>{if(calm.matches)a.pause();else if(el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0)a.play()})))
 })();
-</script></body></html>
+</script><script src="./dot90/analytics.js"></script></body></html>
