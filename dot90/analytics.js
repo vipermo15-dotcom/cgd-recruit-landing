@@ -44,7 +44,7 @@ function clicked(e){
  else if(['#day','#night','#apply','#faq','#agent'].includes(h))send('section_select',{section_name:h.slice(1)});
 }
 document.addEventListener('click',clicked,true);document.addEventListener('auxclick',e=>{if(e.button===1)clicked(e)},true);
-const v=document.querySelector('#film video');if(!v)return;
+for(const v of document.querySelectorAll('video[controls]')){
 let state;
 function update(){
  if(!state||!v.duration||state.src!==v.src)return;
@@ -58,4 +58,5 @@ v.addEventListener('timeupdate',update);
 v.addEventListener('loadstart',()=>{if(state&&state.src!==v.src)exit()});
 v.addEventListener('ended',()=>{update();if(state?.pct>=95){send('film_complete',state.data);state=null}else exit()});
 window.addEventListener('pagehide',()=>{update();exit()})
+}
 })();
