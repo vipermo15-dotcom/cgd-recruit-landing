@@ -1,5 +1,5 @@
 (()=>{
-const id='', q=new URLSearchParams(location.search), debug=q.get('debug')==='1';
+const id='G-QTEYF8JGFK', q=new URLSearchParams(location.search), debug=q.get('debug')==='1';
 const live=location.origin==='https://vipermo15-dotcom.github.io' && location.pathname.startsWith('/cgd-recruit-landing/') && /^G-[A-Z0-9]+$/.test(id) && !debug;
 const campaign={}, key='cgd_stats_2027';
 for(const k of ['source','medium','campaign','content']){
