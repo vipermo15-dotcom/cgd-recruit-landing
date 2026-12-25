@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>의자 하나 | 컴퓨터그래픽디자인과</title>
-<meta name="description" content="의자 하나 때문에 세 사람이 숨을 참는 1분 광고. 서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과, 2027년 상반기 원서접수 1월 4일~2월 19일 예정.">
+<meta name="description" content="의자 하나 때문에 세 사람이 숨을 참는 1분 광고. 서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과, 2027년 상반기 원서접수 1월 4일~2월 19일.">
 <meta name="theme-color" content="#0b0807">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -126,7 +126,7 @@ footer p+p{margin-top:6px}
 </div></section>
 <section class="apply" id="apply"><div class="pic" role="img" aria-label="조명 아래 비어 있는 분홍색 의자와 노란 책상"></div><div class="w"><div class="txt">
  <h2>이번에는,<br>당신의 의자입니다</h2>
- <dl><dt>원서접수</dt><dd>2027년 1월 4일 – 2월 19일 예정</dd><dt>개강</dt><dd>2027년 3월 2일 예정</dd><dt>인원</dt><dd>주간·야간 각 30명</dd><dt>대상</dt><dd>15세 이상 서울시민<br>(모집공고일 기준 서울시 주민등록)</dd><dt>문의</dt><dd><a href="tel:023615936">02-361-5936~7</a></dd></dl>
+ <dl><dt>원서접수</dt><dd data-open="2027년 1월 4일 – 2월 19일 접수 중" data-closed="2027년 1월 4일 – 2월 19일 마감">2027년 1월 4일 – 2월 19일 예정</dd><dt>개강</dt><dd>2027년 3월 2일 예정</dd><dt>인원</dt><dd>주간·야간 각 30명</dd><dt>대상</dt><dd>15세 이상 서울시민<br>(모집공고일 기준 서울시 주민등록)</dd><dt>문의</dt><dd><a href="tel:023615936">02-361-5936~7</a></dd></dl>
  <div class="go"><a class="btn full" href="https://jb.seoultechedu.kr/apply.php" target="_blank" rel="noopener">공식 접수 페이지 열기</a><a class="btn" href="https://vipermo15-dotcom.github.io/cgd-recruit-landing/">학과 안내 더 보기</a></div>
  <p class="note">확정 일정과 지원 자격은 공식 접수 페이지에서 확인하세요.</p>
 </div></div></section>
@@ -146,6 +146,12 @@ $('#put').onclick=()=>{if(done)return;clearTimeout(timer);const d=Math.abs(+r.va
 $('#again').onclick=()=>{done=false;r.disabled=false;r.value=5;move();say.textContent='오늘의 작업은, 의자 하나.';$('#put').hidden=false;$('#next').hidden=$('#again').hidden=true;r.focus({preventScroll:true})};
 const c=$('#seat');c.onpointerdown=e=>{if(done)return;c.setPointerCapture(e.pointerId);const x0=e.clientX,v0=+r.value,u=room.clientWidth*.03;c.onpointermove=m=>{r.value=Math.round(v0+(m.clientX-x0)/u);move()}};
 c.onpointerup=c.onpointercancel=()=>{c.onpointermove=null};
+</script>
+<script>
+/* 접수 기간에 맞춰 문구를 바꾼다. 기본 글은 '예정'이고, 내 컴퓨터에서 볼 때만 주소 끝 ?day=2027-01-05 로 미리 볼 수 있다. */
+(()=>{const q=location.protocol==='file:'&&new URLSearchParams(location.search).get('day'),t=q?Date.parse(q+'T12:00:00+09:00'):Date.now(),
+k=t>=Date.parse('2027-02-20T00:00:00+09:00')?'closed':t>=Date.parse('2027-01-04T00:00:00+09:00')?'open':'';
+if(k)document.querySelectorAll('[data-'+k+']').forEach(e=>{e.innerHTML=e.getAttribute('data-'+k)})})();
 </script>
 </body>
 </html>
