@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>의자 하나 | 컴퓨터그래픽디자인과</title>
+<meta name="description" content="의자 하나 때문에 세 사람이 숨을 참는 1분 광고. 서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과, 2027년 상반기 원서접수 1월 4일~2월 19일 예정.">
+<meta name="theme-color" content="#0b0807">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://vipermo15-dotcom.github.io/cgd-recruit-landing/chair/">
+<meta property="og:title" content="의자 하나 때문에 숨을 참았습니다">
+<meta property="og:description" content="1분 광고 「의자 하나」, 서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과">
+<meta property="og:image" content="https://vipermo15-dotcom.github.io/cgd-recruit-landing/chair/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="아주 작은 교실 모형을 세 사람이 숨죽여 보는 장면">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/chair.png">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(pretendard-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:400;src:url(pretendard-400.woff2) format("woff2");font-display:swap}
+:root{--bg:#0b0807;--text:#f4ebe0;--dim:#c4b6a6;--pink:#eda3ae;--lamp:#ffcf8a;--line:#4a3b2f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.75 P,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,p,dl,dd,ol{margin:0;padding:0}
+h1,h2,dt,b{font-weight:800}
+h1{font-size:clamp(44px,6vw,88px);line-height:1.14;letter-spacing:-.045em}
+h2{font-size:clamp(34px,4.4vw,60px);line-height:1.2;letter-spacing:-.04em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
+.w{width:min(1160px,100% - 40px);margin:auto}
+.lead{margin-top:24px;font-size:clamp(18px,1.6vw,20px);color:var(--dim);max-width:26em}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{font:800 18px/1.3 P,"Apple SD Gothic Neo",sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:2px solid var(--text);border-radius:4px;background:none;color:var(--text);text-decoration:none;cursor:pointer}
+.btn.full{background:var(--pink);border-color:var(--pink);color:#1b0f0e}
+.btn:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+header{position:relative;min-height:min(900px,100svh);display:flex;flex-direction:column}
+.pic{position:absolute;right:max(0px,calc(50% - 640px));top:0;height:100%;aspect-ratio:941/1230;background:url(img/hero.jpg) center/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 26%,#000 86%,transparent),linear-gradient(#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 26%,#000 86%,transparent),linear-gradient(#000 84%,transparent);mask-composite:intersect}
+.top{position:relative;z-index:1;margin-block:0;display:flex;justify-content:space-between;align-items:center;padding-top:22px}
+.top a{font-weight:800;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.first{position:relative;margin-block:auto;padding:40px 0 72px}
+.film{padding:96px 0}
+.film .w{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(40px,8vw,112px);align-items:center}
+video{display:block;width:100%;aspect-ratio:9/16;background:#000}
+.scenes{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
+.scenes button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:84px 1fr auto;gap:20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:800;font-size:20px;line-height:1.4}
+.scenes button:hover{color:var(--pink)}
+.scenes button:focus-visible{outline:3px solid var(--lamp);outline-offset:-3px}
+.scenes img{display:block;width:84px;height:84px;object-fit:cover}
+.scenes span{font-weight:400;font-size:16px;color:var(--dim);font-variant-numeric:tabular-nums}
+.try{padding:72px 0 96px}
+.try .w,.grow .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(36px,6vw,84px);align-items:center}
+.room{position:relative;aspect-ratio:941/1160;overflow:hidden;touch-action:pan-y}
+.room>.plate,.soft{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+#seat{position:absolute;width:7.4%;height:auto;left:calc(42.9% + var(--x)*3%);top:calc(74% - var(--h)*1%);transition:top .28s cubic-bezier(.5,0,.8,.5),left .12s;cursor:grab;touch-action:none;filter:sepia(.28) saturate(1.25) brightness(1.2)}
+#shade{position:absolute;width:9%;height:2.4%;left:calc(42.4% + var(--x)*3%);top:80.6%;border-radius:50%;background:#2a120c;opacity:calc(.62 - var(--h)*.02);filter:blur(4px);transition:left .12s,opacity .28s}
+#say{font-weight:800;font-size:clamp(26px,2.8vw,38px);line-height:1.35;letter-spacing:-.03em;color:var(--lamp);margin-top:30px;min-height:1.4em}
+label{display:block;margin-top:22px;color:var(--dim)}
+input[type=range]{display:block;width:min(100%,420px);height:44px;margin:4px 0 0;accent-color:var(--pink);cursor:pointer}
+.try .go{margin-top:14px}
+[hidden]{display:none!important}
+.grow{padding:72px 0 96px}
+.grow .w{grid-template-columns:minmax(0,560px) minmax(0,1fr)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;margin-top:34px}
+dt{white-space:nowrap}
+.note{margin-top:22px;font-size:16px;color:var(--dim)}
+.apply{position:relative;display:flex;align-items:center;min-height:860px}
+.apply .pic{left:max(0px,calc(50% - 700px));right:auto;background-image:url(img/seat.jpg)}
+.apply .txt{position:relative;margin-left:54%;padding:80px 0}
+footer{color:var(--dim);font-size:15px;padding:40px 0 56px}
+footer p+p{margin-top:6px}
+@media(max-width:1080px){
+ body{font-size:17px}
+ header{min-height:0;display:block}
+ header .pic,.apply .pic{position:static;width:100%;height:auto}
+ .first{padding:0 0 56px;margin-top:-34px}
+ .top{padding:12px 0}
+ .film,.try,.grow{padding:56px 0}
+ .film .w,.try .w,.grow .w{grid-template-columns:minmax(0,1fr)}
+ .room{order:-1}
+ .pic{max-width:640px;margin:auto}.room{width:100%;max-width:560px;margin:auto}
+ .film video{max-width:440px;margin:auto}
+ .scenes button{gap:14px;font-size:18px}
+ .apply{display:block;min-height:0}
+ .apply .txt{margin:-30px 0 0;padding:0 0 40px}
+ .go .btn{flex:1 1 100%}
+ dl{gap:10px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#seat,#shade{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w top"><b>컴퓨터그래픽디자인과</b><a href="#apply">원서접수 안내</a></div>
+ <div class="pic" role="img" aria-label="어두운 작업실에서 세 사람이 아주 작은 교실 모형을 숨죽여 보고 있다"></div>
+ <div class="w first"><h1>의자 하나 때문에<br>숨을 참았습니다</h1>
+  <p class="lead">아주 작은 교실에 마지막 의자를 놓는 날.<br>재채기 한 번에 일이 커집니다.</p>
+  <div class="go"><button class="btn full" id="play">1분 영상 보기</button><a class="btn" href="#try">의자 직접 놓아 보기</a></div></div>
+</header>
+<main>
+<section class="film" id="film"><div class="w">
+ <video id="v" controls playsinline preload="metadata" poster="img/poster.jpg" src="film.mp4" aria-label="의자 하나, 1분 영상. 해설과 음악이 나오고 자막이 있습니다."></video>
+ <div><h2>이 방에는<br>규칙이 하나 있습니다</h2><p class="lead">소리를 켜고 보세요. 장면을 누르면 거기서부터 재생됩니다.</p>
+  <ol class="scenes">
+   <li><button data-t="7.2"><img src="img/t1.jpg" alt="">아무도 함부로 만지지 않습니다<span>0:07</span></button></li>
+   <li><button data-t="10.7"><img src="img/t2.jpg" alt="">오늘의 작업은, 의자 하나<span>0:10</span></button></li>
+   <li><button data-t="20.2"><img src="img/t3.jpg" alt="">한 칸, 어긋났습니다<span>0:20</span></button></li>
+   <li><button data-t="31.7"><img src="img/t4.jpg" alt="">모두, 움직이지 마세요<span>0:31</span></button></li>
+  </ol></div>
+</div></section>
+<section class="try" id="try"><div class="w">
+ <div><h2>의자는 반드시,<br>제자리에</h2><p class="lead">교실에 의자 하나가 비어 있습니다. 앞줄 책상에 맞춰 직접 놓아 보세요.</p>
+  <p id="say" role="status">오늘의 작업은, 의자 하나.</p>
+  <label for="r">의자 옮기기</label><input id="r" type="range" min="-6" max="6" step="1" value="5">
+  <div class="go"><button class="btn full" id="put">놓기</button><a class="btn full" id="next" href="#apply" hidden>내 자리 알아보기</a><button class="btn" id="again" hidden>다시 놓기</button></div></div>
+ <div class="room" id="room" style="--x:5;--h:13"><img class="plate" src="img/plate.jpg" width="941" height="1160" alt="의자 하나가 빠진 작은 교실 모형"><i id="shade"></i><img id="seat" src="img/chair.png" alt="" draggable="false"></div>
+</div></section>
+<section class="grow"><div class="w">
+ <img class="soft" src="img/goods.jpg" width="941" height="1230" loading="lazy" alt="작은 교실 모형 옆에 캐릭터가 그려진 액자와 머그, 스티커가 놓여 있다">
+ <div><h2>작은 자리 하나에서<br>캐릭터가 자랍니다</h2><p class="lead">그림 한 장이 액자와 머그, 스티커가 됩니다. 낮과 저녁 중에 맞는 시간을 고르세요.</p>
+  <dl><dt>주간 5개월</dt><dd>월–금 09:00–16:30<br>디자인 기초, 브랜드·광고 디자인, AI 에이전트 실무, 산학협력 프로젝트, 굿즈 디자인, 콘텐츠 마케팅</dd>
+  <dt>야간 6개월</dt><dd>월–금 18:30–21:40<br>광고콘텐츠 제작, 캐릭터 IP, 이모티콘·굿즈 디자인</dd></dl>
+  <p class="note">2027년 과정의 세부 구성은 달라질 수 있습니다.</p></div>
+</div></section>
+<section class="apply" id="apply"><div class="pic" role="img" aria-label="조명 아래 비어 있는 분홍색 의자와 노란 책상"></div><div class="w"><div class="txt">
+ <h2>이번에는,<br>당신의 의자입니다</h2>
+ <dl><dt>원서접수</dt><dd>2027년 1월 4일 – 2월 19일 예정</dd><dt>개강</dt><dd>2027년 3월 2일 예정</dd><dt>인원</dt><dd>주간·야간 각 30명</dd><dt>대상</dt><dd>15세 이상 서울시민<br>(모집공고일 기준 서울시 주민등록)</dd><dt>문의</dt><dd><a href="tel:023615936">02-361-5936~7</a></dd></dl>
+ <div class="go"><a class="btn full" href="https://jb.seoultechedu.kr/apply.php" target="_blank" rel="noopener">공식 접수 페이지 열기</a><a class="btn" href="https://vipermo15-dotcom.github.io/cgd-recruit-landing/">학과 안내 더 보기</a></div>
+ <p class="note">확정 일정과 지원 자격은 공식 접수 페이지에서 확인하세요.</p>
+</div></div></section>
+</main>
+<footer><div class="w"><p>서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과</p><p>영상의 그림, 목소리, 음악은 AI 도구를 활용해 만들었습니다. 등장인물은 실제 인물이 아닙니다.</p><p>design by CGD</p></div></footer>
+<script>
+const $=s=>document.querySelector(s),V=$('#v'),room=$('#room'),r=$('#r'),say=$('#say');
+function from(t){V.scrollIntoView({block:'center'});const go=()=>{V.currentTime=t;V.play().catch(()=>{})};V.readyState?go():(V.addEventListener('loadedmetadata',go,{once:true}),V.load())}
+$('#play').onclick=()=>from(0);
+document.querySelectorAll('.scenes button').forEach(b=>b.onclick=()=>from(+b.dataset.t));
+const N=['','한','두','세','네','다섯','여섯','일곱'],set=(k,v)=>room.style.setProperty(k,v);let done=false,timer;
+const move=()=>{if(done)return;clearTimeout(timer);set('--x',r.value);set('--h',13)};
+r.oninput=move;
+$('#put').onclick=()=>{if(done)return;clearTimeout(timer);const d=Math.abs(+r.value);set('--h',0);
+ if(d){say.textContent=N[d]+' 칸, 어긋났습니다.';timer=setTimeout(()=>set('--h',13),1100);return}
+ done=true;r.disabled=true;say.textContent='완벽합니다. 이제, 앉을 수 있습니다.';$('#put').hidden=true;$('#next').hidden=$('#again').hidden=false;$('#next').focus({preventScroll:true})};
+$('#again').onclick=()=>{done=false;r.disabled=false;r.value=5;move();say.textContent='오늘의 작업은, 의자 하나.';$('#put').hidden=false;$('#next').hidden=$('#again').hidden=true;r.focus({preventScroll:true})};
+const c=$('#seat');c.onpointerdown=e=>{if(done)return;c.setPointerCapture(e.pointerId);const x0=e.clientX,v0=+r.value,u=room.clientWidth*.03;c.onpointermove=m=>{r.value=Math.round(v0+(m.clientX-x0)/u);move()}};
+c.onpointerup=c.onpointercancel=()=>{c.onpointermove=null};
+</script>
+</body>
+</html>
