@@ -1,0 +1,60 @@
+{
+ "total": 12,
+ "updated": "2026-12-26",
+ "episodes": [
+  {
+   "n": 1,
+   "title": "자백",
+   "date": "2026-12-26",
+   "desc": "취조실에서 털어놓은 죄는 직접 만든 가게 전단이었습니다.",
+   "seconds": 45,
+   "video": "ep1.mp4",
+   "poster": "ep1.jpg"
+  },
+  {
+   "n": 2,
+   "title": "1픽셀 결승전",
+   "date": "2026-12-26",
+   "desc": "결승전 중계의 종목은 감자 눈 1픽셀 올리기입니다.",
+   "seconds": 45,
+   "video": "ep2.mp4",
+   "poster": "ep2.jpg"
+  },
+  {
+   "n": 3,
+   "title": "내일부터",
+   "date": "2026-12-26",
+   "desc": "헤어지는 상대의 이름은 「내일부터」입니다.",
+   "seconds": 45,
+   "video": "ep3.mp4",
+   "poster": "ep3.jpg"
+  },
+  {
+   "n": 4,
+   "title": "AI 안경",
+   "date": "2026-12-26",
+   "desc": "일곱 시간째 시안을 못 고르는 회의에 안경 없는 막내가 들어옵니다.",
+   "seconds": 45,
+   "video": "ep4.mp4",
+   "poster": "ep4.jpg"
+  },
+  {
+   "n": 5,
+   "title": "상속",
+   "date": "2026-12-26",
+   "desc": "할머니의 전 재산은 가족을 닮은 이모티콘 214개입니다.",
+   "seconds": 45,
+   "video": "ep5.mp4",
+   "poster": "ep5.jpg"
+  },
+  {
+   "n": 6,
+   "title": "접선",
+   "date": "2026-12-26",
+   "desc": "주인이 아홉 번 바뀐 태블릿은 아직 비닐도 뜯지 않았습니다.",
+   "seconds": 45,
+   "video": "ep6.mp4",
+   "poster": "ep6.jpg"
+  }
+ ]
+}
