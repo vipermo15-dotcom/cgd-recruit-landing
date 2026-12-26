@@ -1,6 +1,6 @@
 {
  "total": 12,
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "episodes": [
   {
    "n": 1,
@@ -55,6 +55,60 @@
    "seconds": 45,
    "video": "ep6.mp4",
    "poster": "ep6.jpg"
+  },
+  {
+   "n": 7,
+   "title": "불 켜진 교실",
+   "date": "2026-12-27",
+   "desc": "밤마다 불이 켜지는 교실은 야간 수업 중이었습니다.",
+   "seconds": 45,
+   "video": "ep7.mp4",
+   "poster": "ep7.jpg"
+  },
+  {
+   "n": 8,
+   "title": "빨간 선",
+   "date": "2026-12-27",
+   "desc": "1분을 남기고 자르려던 선은 포스터 테두리였습니다.",
+   "seconds": 45,
+   "video": "ep8.mp4",
+   "poster": "ep8.jpg"
+  },
+  {
+   "n": 9,
+   "title": "하산",
+   "date": "2026-12-27",
+   "desc": "10년 수련의 마지막 시험은 글자 사이를 한 칸 좁히는 것입니다.",
+   "seconds": 45,
+   "video": "ep9.mp4",
+   "poster": "ep9.jpg"
+  },
+  {
+   "n": 10,
+   "title": "긴급 브리핑",
+   "date": "2026-12-27",
+   "desc": "확인된 열네 개는 모두 이름이 「최종」인 파일입니다.",
+   "seconds": 45,
+   "video": "ep10.mp4",
+   "poster": "ep10.jpg"
+  },
+  {
+   "n": 11,
+   "title": "미래의 나",
+   "date": "2026-12-27",
+   "desc": "30년 뒤의 내가 말리러 온 것은 앞머리 자르기입니다.",
+   "seconds": 45,
+   "video": "ep11.mp4",
+   "poster": "ep11.jpg"
+  },
+  {
+   "n": 12,
+   "title": "수술",
+   "date": "2026-12-27",
+   "desc": "수술대에 누운 것은 느낌표 서른 개짜리 메뉴판입니다.",
+   "seconds": 45,
+   "video": "ep12.mp4",
+   "poster": "ep12.jpg"
   }
  ]
 }
