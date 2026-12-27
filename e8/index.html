@@ -207,7 +207,7 @@ class Bot{constructor(g){g.innerHTML=`<g class="back"></g><ellipse class="sh" rx
  const q=t%3.3<.14?.1:1;this.q('.eyes').innerHTML=[-14,14].map(x=>p.eye=='happy'?P(`M${x-6}-2Q${x}-11 ${x+6}-2`,'none',3.4,W):`<ellipse cx="${x}" cy="-5" rx="5.500" ry="${7.5*q}" fill="${W}"/>`).join('');const tt=t%m.d;this.q('.back').innerHTML=m.back?m.back(tt,p):'';this.q('.front').innerHTML=m.front?m.front(tt,p):''}}
 class Cat{constructor(g){g.innerHTML=`<g class="back"></g><ellipse class="sh" rx="42" ry="7" fill="${K}" opacity=".13"/><g class="root"><g class="tl">${P('M0 0C26 4 30-22 20-30','none',14)}${P('M0 0C26 4 30-22 20-30','none',8,W)}</g>${P('M-17-42C-27-16-28 0-16 0H16C28 0 27-16 17-42Z',W)}${P('M-6 0V-9M6 0V-9','none',2.6)}<g class="hc"></g></g><g class="front"></g>`;this.q=s=>g.querySelector(s)}
  draw(m,t){const p=Object.assign({x:0,y:0,rot:0},m.f(((t%m.d)+m.d)%m.d)),S=1.7,T=(s,v)=>this.q(s).setAttribute('transform',v);T('.root',`translate(${p.x} ${p.y}) rotate(${p.rot} 0 -30) scale(${S*(1-p.sq*.7)} ${S*(1+p.sq)})`);T('.sh',`translate(${p.x} 2) scale(${clamp(1+p.y/160,.4,1)} 1)`);T('.tl',`translate(20 -8) rotate(${p.tail})`);T('.hc',`translate(0 -66) rotate(${p.hr} 0 24) scale(1.42)`);if(this.f!==p.face)this.q('.hc').innerHTML=A.cat[this.f=p.face];const tt=t%m.d;this.q('.front').innerHTML=m.front?m.front(tt,p):''}}
-const make=(g,who)=>who=='bot'?new Bot(g):who=='cat'?new Cat(g):new Human(g,who);
+let make=(g,who)=>who=='bot'?new Bot(g):who=='cat'?new Cat(g):new Human(g,who);
 
 /* 랜딩페이지 장면용 동작. o: 장면에서 정한 손 위치·소품·방향 */
 const breathe=(o,t)=>({L:[...(o.L||[-46,-44])],R:[...(o.R||[46,-44])],hl:o.hl||'',hR:o.hR||'',mood:o.mood,turn:(o.turn||0)*.55,sq:.015*sin(PI2*t/2),hr:2*sin(PI2*t/4)});
@@ -226,14 +226,202 @@ open:o=>t=>{const a=sin(PI2*t/4);return mix(breathe(o,t),{L:[-78-a*8,-78-a*14],R
 think:o=>t=>{const p=breathe(o,t),s=(o.turn||1)<0?-1:1,h=kf(t,0,[21,-90],2.1,[21,-90],2.5,[90,-116],3.2,[90,-116],3.7,[21,-90],4,[21,-90]),r=[s<0?-h[0]:h[0],h[1]],near=Math.abs(h[0])<34,y=t>2.35&&t<3.45;return mix(p,s<0?{L:r,fL:near,R:[46,-44]}:{R:r,fR:near,L:[-46,-44]},{look:y?[0,0]:[s*.7,-.9],hr:kf(t,0,6*s,2.1,6*s,2.5,-3*s,3.2,-3*s,3.8,6*s,4,6*s),mood:y?'open':'smile',sq:kf(t,0,0,2.15,-.05,2.4,.05,2.7,0,4,0),turn:s*.4})},
 shout:o=>t=>{const p=breathe(o,t),w=on(t,.45,.95,.12)+on(t,1.3,2.1,.12);return mix(p,{L:[-52,-52-w*8],R:[p.R[0]+w*6,p.R[1]-w*3],hR:`<g transform="scale(${1+w*.1})">${o.hR}</g>`,rot:w*5-1,hr:-w*4,sq:kf(t,0,0,.4,-.06,.55,.04,1,-.04,1.4,.05,2.2,0,4,0),mood:t>.4&&t<2.2?'open':'happy',look:[.7,0]})},
 phone:o=>t=>{const p=breathe(o,t),l=kf(t,0,1,1.8,1,2.1,0,3.4,0,3.8,1,4,1);return mix(p,{L:bob(p.L,t),R:kf(t,0,[46,-44],2,[46,-44],2.4,[60,-70],3.2,[60,-70],3.7,[46,-44],4,[46,-44]),look:[-.9*l,.6*l],hr:-5*l,mood:l>.5?'smile':'open'})}};
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,actors=[...document.querySelectorAll('.actor')].map(g=>{const o=ACT[+g.dataset.i],a=make(g,o.who),m=o.who=='bot'||o.who=='cat'?MO[o.mo]:{d:4,f:ACTS[o.mo](o)};if(o.sit)g.querySelectorAll('.legs,.sh').forEach(e=>e.style.display='none');if(o.who=='bot')g.querySelector('.sh').style.display='none';a.draw(m,(o.ph||0)+1.2,2);return{a,m,o,pic:g.closest('.pic')}});
+/*동작v2*//* 동작 엔진 v2. 원본 리그 위에 얹음: 탄력(스프링), 늦게 따라오는 머리·목도리, 골반 이동, 부드러운 팔꿈치, 표정 전환 */
+const TAP=26,DT=.033,LEAD=.07;let BOUNCE=1;
+const spring=(hz,z)=>{const w=PI2*hz,q=w*Math.sqrt(1-z*z),a=[];let s=0;for(let i=0;i<TAP;i++){const v=Math.exp(-z*w*i*DT)*sin(q*i*DT);a.push(v);s+=v}return a.map(v=>v/s)};
+const SP={hx:spring(2.6,.55),hy:spring(3.1,.5),rot:spring(2.8,.6),head:spring(2.1,.55),sq:spring(3.6,.45),soft:spring(1.5,.27)};
+const base2=Object.assign({},base,{px:0,dip:0,talk:-1});
+const P2=(m,t)=>Object.assign({},base2,m.f(((t%m.d)+m.d)%m.d));
+const bump=(t,a,b,c,d)=>kf(t,a,0,b,1,c,1,d,0);
+function arm2(s,h,c){const up=clamp((-h[1]-84)/40,0,1),S=[s*(22+up*2),-79-up*5],dx=h[0]-S[0],dy=h[1]-S[1],d=Math.max(1,Math.hypot(dx,dy)),l=Math.max(27,d/1.96),u=Math.sqrt(Math.max(0,l*l-d*d/4));
+ const n=[-dy/d,dx/d],k=n[0]*s*.9+n[1]*.43,z=u*1.35*k/(Math.abs(k)+.13);
+ const e=[(S[0]+h[0])/2+n[0]*z,(S[1]+h[1])/2+n[1]*z],p=`M${S[0].toFixed(1)} ${S[1].toFixed(1)}Q${e[0].toFixed(1)} ${e[1].toFixed(1)} ${h[0].toFixed(1)} ${h[1].toFixed(1)}`,a=Math.atan2(h[1]-e[1],h[0]-e[0])*180/Math.PI;
+ return {a,s:`<path d="${p}" fill="none" stroke="${K}" stroke-width="22"/><path d="${p}" fill="none" stroke="${c.coat}" stroke-width="15.500"/>`}}
+/* 물건을 든 팔: 팔꿈치는 낮고 아래팔이 위로 올라옴 */
+function armUp(s,h,c){const S=[s*22,-79],e=[lerp(S[0],h[0],.5)+s*1,h[1]+25],f=v=>v.toFixed(1),d=`M${f(S[0])} ${f(S[1])}C${f(S[0]+s*13)} ${f(S[1]+14)} ${f(e[0])} ${f(e[1])} ${f(h[0])} ${f(h[1])}`;
+ return {a:Math.atan2(h[1]-e[1],h[0]-e[0])*180/Math.PI,s:`<path d="${d}" fill="none" stroke="${K}" stroke-width="22"/><path d="${d}" fill="none" stroke="${c.coat}" stroke-width="15.500"/>`}}
+/* 장갑. x는 몸 바깥쪽, 각도는 몸 바깥 기준(0 수평, 90 아래, -90 위) */
+const outA=(s,a)=>{const r=a*Math.PI/180;return Math.atan2(sin(r),cos(r)*s)*180/Math.PI};
+const at=(s,h,q,g)=>`<g transform="translate(${h[0].toFixed(1)} ${h[1].toFixed(1)}) scale(${s} 1) rotate(${q.toFixed(1)})">${g}</g>`;
+const CUFF=P('M-10-10.500H-4V10.500H-10Z',W,2.8);
+/* 편 손: 팔을 내리면 엄지가 몸 안쪽, 들면 위쪽(머리 쪽) */
+const mitt2=(s,h,a,c)=>{const q=outA(s,a),u=clamp((q-28)/34,0,1),y=lerp(-1,1,u),th=P(`M1 ${(7*y).toFixed(1)}C${lerp(6,5,u)} ${(17*y).toFixed(1)} ${lerp(15,14,u)} ${(14*y).toFixed(1)} ${lerp(10,10,u)} ${(5*y).toFixed(1)}`,c.mit,3);return at(s,h,q,(u<.5?th:'')+P('M-5-9.500H4C17-10 17 10 4 9.500H-5Z',c.mit,3.2)+(u<.5?'':th)+CUFF)};
+/* 손바닥에 올린 손: 손가락은 물건 바깥 모서리, 엄지는 몸 쪽 옆면. 순서는 손, 물건, 엄지 */
+const palm=(s,h,a,c,it)=>at(s,h,outA(s,a),CUFF)+at(s,h,0,P('M-7 3C-10-4-5-9 2-9H15C20-10 21-18 25-17C31-15 28 1 18 6C9 10-3 10-7 3Z',c.mit,3.2))+it+at(s,h,0,P('M-8 3C-15-3-16-17-11-19C-6-20-6-12-4-7',c.mit,3));
+/* 납작한 물건을 쥔 손: 손가락은 뒤에서 받치고 엄지가 앞을 누름 */
+const grip=(s,h,a,c,it)=>{const q=clamp(outA(s,a),-62,0);return at(s,h,q,CUFF+P('M-5-9.500H5C19-11 20 10 5 9.500H-5Z',c.mit,3.2))+it+at(s,h,q,P('M-4 9.500C-6 0 0-4 8-5C15-6 16 2 9 4C6 5 5 9.500 2 9.500Z',c.mit,3))};
+/* 휴대폰: 장갑 전체가 앞에서 감싸 쥠 */
+const gripF=(s,h,a,c)=>at(s,[h[0],h[1]+7],clamp(outA(s,a),-62,0),P('M-5-9.500H5C19-11 20 10 5 9.500H-5Z',c.mit,3.2)+P('M-2-8C-5-19 7-21 8-13C8-8 6-5 2-4',c.mit,3)+CUFF);
+/* 연필을 쥔 손: 연필이 손가락과 엄지 사이로 지나감 */
+const pen=(s,h,a,c,it)=>{const q=outA(s,a);return at(s,h,q,CUFF+P('M-5-9.500H4C17-10 17 10 4 9.500H-5Z',c.mit,3.2))+it+at(s,h,q,P('M-2-8C2-13 13-10 12-3C11 3 3 3 0 0',c.mit,3))};
+/* 볼을 감싼 손: 손끝은 볼을 따라 위로, 엄지는 턱 쪽, 소매는 장갑 바로 밑 */
+const cup=(s,h,a,c,tilt=0)=>at(s,h,tilt,P('M-8-4C-17-3-21-11-15-14C-11-16-8-13-6-10',c.mit,3)+P('M-9 1C-12-9-10-25 1-26C12-26 14-10 9 1Z',c.mit,3.2)+P('M-10.500-1H10.500V5.500H-10.500Z',W,2.8));
+function leg2(hx,hy,f,c,sk){const y0=-40+hy,kx=(hx+f[0])/2+(f[3]||0)+(f[0]<0?-1:1)*hy*.55,d=`M${hx.toFixed(1)} ${y0.toFixed(1)}Q${kx.toFixed(1)} ${(-25+f[1]*.4+hy*.4).toFixed(1)} ${f[0].toFixed(1)} ${(f[1]-13).toFixed(1)}`;
+ return `<path d="${d}" fill="none" stroke="${K}" stroke-width="22"/><path d="${d}" fill="none" stroke="${c.bot}" stroke-width="15.500"/><g transform="translate(${f[0]} ${f[1]}) rotate(${f[2]||0} 0 -8) scale(${f[4]||1} 1)">${sk?P('M-13 5H17Q20 4 19 1M-8 0V5M10 0V5','none',2.8):''}${P('M-11-14H10V-9Q20-8 18 0H-11Z',K,3)}${P('M-12-18H11V-11H-12Z',W,2.8)}</g>`}
+/* 표정이 바뀌는 순간 눈을 한 번 감아 이어 줌 */
+const eyeOf=p=>{const m=p.mood||'smile';return m=='happy'||m=='shut'||m=='wow'?m:'on'},mouthOf=p=>(p.mouth||'')+(p.mood||'smile');
+function moodK(m,t,fn){const u=((t%m.d)+m.d)%m.d,v=fn(P2(m,u));for(let i=1;i<5;i++)if(u-i*.032>=0&&fn(P2(m,u-i*.032))!=v)return i/5;for(let i=1;i<3;i++)if(u+i*.032<m.d&&fn(P2(m,u+i*.032))!=v)return i/3;return 1}
+function face2(p,c,bl,k,km){const tu=p.turn||0,q=tu*10,[lx,ly]=p.look||[0,0],m=p.mood||'smile';let o='';
+ for(const s of[-1,1]){const x=s*21*(1-Math.abs(tu)*.08)+q+lx*4.4,y=8+ly*4,far=s*tu<0?1-.0:1-Math.abs(tu)*.14;
+  if(m=='happy'||m=='shut')o+=`<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${far.toFixed(3)} ${(.35+.65*k).toFixed(3)})">${m=='happy'?P('M-10 4Q0-10 10 4','none',4):P('M-9 0Q0 7 9 0','none',4)}</g>`;
+  else{const w=m=='wow'?1+.2*k:1,b=Math.max(.1,Math.min(bl,k));o+=`<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(w*far).toFixed(3)} ${(w*b).toFixed(3)})"><ellipse rx="8.300" ry="11.300" fill="${K}"/><path d="M-5.500 4Q0 12 5.500 4Q0 8-5.500 4Z" fill="#8a5a48"/><ellipse cx="${(2.6+lx).toFixed(2)}" cy="${(-4.5+ly).toFixed(2)}" rx="3.200" ry="4" fill="${W}"/><circle cx="-3" cy="5" r="1.900" fill="${W}"/></g>`}
+  if(m=='wow')o+=P(`M${x-8} ${y-19}Q${x} ${y-25} ${x+8} ${y-19}`,'none',3);
+  o+=`<ellipse cx="${(s*36+q*.8).toFixed(2)}" cy="25" rx="${p.cold?10:8.5}" ry="${p.cold?6:5}" fill="${p.cold?'#ee7f66':BL}" opacity=".85"/>`}
+ let mo=p.mouth||(m=='wow'?'o':m=='happy'||m=='open'?'open':'smile'),h=km;if(p.talk>=0){mo=p.talk>.16?'open':'smile';h=clamp(p.talk,.3,1)}
+ o+=mo=='open'?`<g transform="translate(${q.toFixed(2)} 22) scale(${(1.08-.1*h).toFixed(3)} ${(.3+.7*h).toFixed(3)})">${P('M-9 0Q0-2 9 0Q8 14 0 14Q-8 14-9 0Z',R,2.8)}</g>`:mo=='o'?`<ellipse cx="${q.toFixed(2)}" cy="29" rx="5.500" ry="${m=='wow'?4+4*k:5}" fill="${R}" stroke="${K}" stroke-width="2.800"/>`:P(`M${(q-6).toFixed(2)} 25Q${q.toFixed(2)} 31 ${(q+6).toFixed(2)} 25`,'none',3);
+ if(c.glasses)o+=`<g fill="none" stroke="${K}" stroke-width="3"><circle cx="${-21+q}" cy="8" r="16"/><circle cx="${21+q}" cy="8" r="16"/><path d="M${-5+q} 6Q${q} 3 ${5+q} 6"/></g>`;
+ return o}
+function draw2(m,t,g=t){const p=P2(m,t),S=[];for(let i=0;i<TAP;i++)S.push(P2(m,t+LEAD-i*DT));
+ const sum=(w,fn)=>{let v=0;for(let i=1;i<TAP;i++)v+=w[i]*fn(S[i]);return v},E=m.raw?0:BOUNCE,fx=(w,fn)=>{const r=fn(p);return r+(sum(w,fn)-r)*E};
+ if(!m.rawHand){p.L=[fx(SP.hx,o=>o.L[0]),fx(SP.hy,o=>o.L[1])];p.R=[fx(SP.hx,o=>o.R[0]),fx(SP.hy,o=>o.R[1])]}
+ p.rot=fx(SP.rot,o=>o.rot);p.px=fx(SP.rot,o=>o.px);p.sq=fx(SP.sq,o=>o.sq);p.dip=Math.max(-3,fx(SP.sq,o=>o.dip));p.turn=fx(SP.rot,o=>o.turn);
+ const hr=fx(SP.head,o=>o.hr)+clamp((sum(SP.head,o=>o.rot)-p.rot)*.55,-8,8),hy=fx(SP.head,o=>o.hy)+clamp((sum(SP.head,o=>o.y+o.dip)-p.y-p.dip)*.13,-5,5);
+ const e=this.e,c=this.c,T=(n,v)=>n.setAttribute('transform',v),N=v=>v.toFixed(2);
+ T(e.root,`translate(${N(p.x)} ${N(p.y)}) scale(${N(1-p.sq*.7)} ${N(1+p.sq)})`);T(e.sh,`translate(${N(p.x+p.px*.5)} 2) scale(${N(clamp(1+p.y/110,.45,1))} 1)`);
+ this.u.forEach(n=>T(n,`translate(${N(p.px)} ${N(p.dip)}) rotate(${N(p.rot)} 0 -36)`));
+ this.h.forEach(n=>T(n,`translate(${N(p.hx+p.turn*4)} ${N(hy-132)}) rotate(${N(hr)} 0 46)`));
+ const X=o=>o.x+o.px+o.rot*1.3+o.turn*3,lag=(sum(SP.soft,X)-X(p))*BOUNCE,Y=o=>o.y+o.dip,ly=(p.y+p.dip-sum(SP.soft,Y))*BOUNCE,A2=o=>o.hr+o.rot,la=(sum(SP.soft,A2)-hr-p.rot)*BOUNCE;
+ const ta=clamp(p.wind*(1+.22*sin(g*13))-lag*2.6+clamp(ly*1.5,-10,58)*(p.turn<0?-1:1)+2.2*sin(g*2.1),-88,88);
+ T(e.tail,`translate(${p.turn<0?9:-11} -74) rotate(${N(ta)})`);
+ T(e.top,`translate(${N(clamp(la*.22,-5,5))} ${N(clamp(-ly*.22,-6,5))}) rotate(${N(clamp(la*.95,-17,17))} 0 -62)`);
+ const isPen=i=>i==penR||i==penL,held=i=>i&&!m.rawHand&&!m.raw&&!isPen(i)&&!i.includes('오늘의');
+ const side=(s,h,item,ang,fr,g)=>{const up=held(item)&&h[1]>-84,A3=up?armUp(s,h,c):arm2(s,h,c),it=item?`<g transform="translate(${N(h[0])} ${N(h[1])}) rotate(${N(ang||0)})">${item}</g>`:'';
+  return [A3.s,!item?(fr||g?cup(s,h,A3.a,c,g||0):mitt2(s,h,A3.a,c)):isPen(item)?pen(s,h,A3.a,c,it):!held(item)?it+mitt2(s,h,A3.a,c):item.includes('data-palm')?palm(s,h,A3.a,c,it):item.includes('M-14-26H14V24')?it+gripF(s,h,A3.a,c):grip(s,h,A3.a,c,it)]};
+ const [ls,HL]=side(-1,p.L,p.hl,p.la,p.fL,p.gL),[rs,HR]=side(1,p.R,p.hR,p.ra,p.fR,p.gR);
+ e.arms.innerHTML=ls+rs+(p.fL?'':HL)+(p.fR?'':HR);e.fh.innerHTML=(p.fL?HL:'')+(p.fR?HR:'');
+ e.legs.innerHTML=(p.turn>=0?[[-11,p.fl],[11,p.fr]]:[[11,p.fr],[-11,p.fl]]).map(([x,f])=>leg2(x*(1-Math.abs(p.turn)*.45)+p.px,p.dip,[f[0],f[1],f[2],f[3],p.turn<-.12?-1:p.turn>.12?1:x<0?-1:1],c,p.skate)).join('');
+ const bt=(g+this.id.length*.7+1)%3.7,b0=x=>x>=0&&x<.17?Math.abs(x-.085)/.085:1,bl=Math.min(b0(bt),this.id.length>4?1:b0(bt-.3));
+ e.face.innerHTML=face2(p,c,bl,moodK(m,t,eyeOf),moodK(m,t,mouthOf));
+ const tt=((t%m.d)+m.d)%m.d;e.back.innerHTML=m.back?m.back(tt,p):'';e.front.innerHTML=m.front?m.front(tt,p):''}
+class Human2 extends Human{} Human2.prototype.draw=draw2;
+
+/* 도우미 봇: 안테나와 목도리가 늦게 따라오고, 가는 쪽으로 기울며, 눈으로 먼저 봄 */
+class Bot2{constructor(g){const i=A.robot.indexOf('<path d="M-44-12C'),ant=A.robot.slice(0,i),body=A.robot.slice(i);
+ g.innerHTML=`<g class="back"></g><ellipse class="sh" rx="34" ry="6" fill="${K}" opacity=".13"/><g class="root"><g class="arms"></g><g class="bd">${P('M-19 30C-24 52-17 66 0 66S24 52 19 30Z',W)}<circle cy="52" r="4.500" fill="${R}"/></g><g class="hd2"><g class="ant">${ant}</g>${body}<g class="eyes"></g></g><g class="tail">${P('M-6 0H7L8 25H-5Z',R,3)}</g>${P('M-24 31Q0 44 24 31Q30 38 25 45Q0 57-25 45Q-30 38-24 31Z',R)}<g class="fh"></g></g><g class="front"></g>`;this.q=s=>g.querySelector(s)}
+ draw(m,t,g=t){const F=x=>Object.assign({x:0,y:0,rot:0,hr:0,look:[0,0]},m.f(((x%m.d)+m.d)%m.d)),p=F(t),S=[];for(let i=0;i<TAP;i++)S.push(F(t+.05-i*DT));const sum=(w,fn)=>{let v=0;for(let i=1;i<TAP;i++)v+=w[i]*fn(S[i]);return v},N=v=>v.toFixed(2),T=(s,v)=>this.q(s).setAttribute('transform',v),B=BOUNCE,k=1.25;
+  const rot=p.rot+(sum(SP.rot,o=>o.rot)-p.rot)*B,hr=(sum(SP.head,o=>o.hr+o.rot)-p.rot)*B,sx=(sum(SP.soft,o=>o.x+o.rot*1.2)-p.x-p.rot*1.2)*B,sy=(p.y-sum(SP.soft,o=>o.y))*B;
+  T('.root',`translate(${N(p.x)} ${N(p.y-66)}) rotate(${N(rot)}) scale(${k})`);T('.sh',`translate(${N(p.x)} 2) scale(${N(clamp(1+(p.y+62)/70,.5,1.2))} 1)`);
+  T('.hd2',`rotate(${N(clamp(hr,-14,14))} 0 34)`);T('.ant',`rotate(${N(clamp(sx*1.8+(hr?-hr*.8:0),-26,26))} 0 -44)`);T('.tail',`translate(-11 42) rotate(${N(clamp(-sx*2.6+sy*1.4+3*sin(g*2.3),-66,66))})`);
+  const hx=(s,h)=>[h[0]+(sum(SP.hx,o=>o[s][0])-p[s][0])*B,h[1]+(sum(SP.hy,o=>o[s][1])-p[s][1])*B],a=(s,h)=>{const d=`M${s*18} 40Q${s*36} 40 ${N(h[0])} ${N(h[1]+30)}`;return `<path d="${d}" fill="none" stroke="${K}" stroke-width="13"/><path d="${d}" fill="none" stroke="${W}" stroke-width="7"/>${C(N(h[0]),N(h[1]+30),7.5,R,3)}`};
+  this.q('.arms').innerHTML=p.hold?'':a(-1,hx('L',p.L))+a(1,hx('R',p.R));
+  this.q('.fh').innerHTML=p.hold?`<g transform="translate(0 74) rotate(${N(-p.rot*.6)}) scale(.8)">${P('M-26-26H20L26-20V0H-26Z',W,3)}${P('M-16-14H14M-16-7H6','none',2.6,R)}</g>`+C(-22,62,7.5,R,3)+C(22,62,7.5,R,3):'';
+  const bt=(g+.9)%3.3,bk=bt<.18?Math.max(.1,Math.abs(bt-.09)/.09):1,ch=[1,2].some(i=>F(t-i*.035).eye!=p.eye||F(t+i*.035).eye!=p.eye)?.3:1,[lx,ly]=p.look;
+  this.q('.eyes').innerHTML=[-14,14].map(x=>p.eye=='happy'?`<g transform="translate(${N(x+lx*5)} ${N(-4+ly*4)}) scale(1 ${ch})">${P('M-6 3Q0-7 6 3','none',3.4,W)}</g>`:`<ellipse cx="${N(x+lx*5)}" cy="${N(-5+ly*4)}" rx="5.500" ry="${N(7.5*Math.min(bk,ch))}" fill="${W}"/>`).join('');
+  const tt=((t%m.d)+m.d)%m.d;this.q('.back').innerHTML=m.back?m.back(tt,p):'';this.q('.front').innerHTML=m.front?m.front(tt,p):''}}
+/* 목도리 고양이: 꼬리가 뿌리에서 끝으로 물결치고, 눈을 깜빡임 */
+const catBlink=A.cat[0].replaceAll('ry="5.500"','ry="1"').replaceAll('r="1.700"','r="0"');
+class Cat2{constructor(g){g.innerHTML=`<g class="back"></g><ellipse class="sh" rx="42" ry="7" fill="${K}" opacity=".13"/><g class="root"><g class="tl"></g><g class="arm"></g>${P('M-17-42C-27-16-28 0-16 0H16C28 0 27-16 17-42Z',W)}${P('M-6 0V-9M6 0V-9','none',2.6)}<g class="hc"></g><g class="paw"></g></g><g class="front"></g>`;this.q=s=>g.querySelector(s)}
+ draw(m,t,g=t){const F=x=>Object.assign({x:0,y:0,rot:0,hr:0,sq:0,tail:0,paw:0},m.f(((x%m.d)+m.d)%m.d)),p=F(t),S=[];for(let i=0;i<TAP;i++)S.push(F(t+.05-i*DT));const sum=(w,fn)=>{let v=0;for(let i=1;i<TAP;i++)v+=w[i]*fn(S[i]);return v},N=v=>v.toFixed(2),T=(s,v)=>this.q(s).setAttribute('transform',v),B=BOUNCE,Z=1.7;
+  const hr=p.hr+(sum(SP.head,o=>o.hr)-p.hr)*B,sq=p.sq+(sum(SP.sq,o=>o.sq)-p.sq)*B,hy=clamp((sum(SP.head,o=>o.y)-p.y)*.1*B,-5,5);
+  T('.root',`translate(${N(p.x)} ${N(p.y)}) rotate(${N(p.rot)} 0 -30) scale(${N(Z*(1-sq*.7))} ${N(Z*(1+sq))})`);T('.sh',`translate(${N(p.x)} 2) scale(${N(clamp(1+p.y/160,.4,1))} 1)`);
+  let x=0,y=0,a=-6,d='M0 0';for(let i=1;i<=6;i++){const w=F(t-i*.07*(m.d>2.5?1:.6)).tail;a-=19+w*(.12+i*.075);const r=a*Math.PI/180;x+=cos(r)*7.6;y+=sin(r)*7.6;d+=`L${N(x)} ${N(y)}`}
+  this.q('.tl').innerHTML=`<g transform="translate(17 -8)">${P(d,'none',14)}${P(d,'none',8,W)}</g>`;
+  T('.hc',`translate(0 ${N(-66+hy)}) rotate(${N(hr)} 0 24) scale(1.42)`);
+  const bt=(g+1.3)%3.1,f=!p.face&&bt<.13?'b':p.face||0;if(this.f!==f)this.q('.hc').innerHTML=(this.f=f)=='b'?catBlink:A.cat[f];
+  const pw=p.paw+(sum(SP.hy,o=>o.paw)-p.paw)*B;let arm='',paw='';if(pw>.04){const w=p.pw||0,hx=-24-pw*(19-(p.reach||0))+w,hY=-14-pw*27,k=Math.min(1,.55+pw*.45),q=`M-12-24Q${N(-30-pw*9)} ${N(-20+pw*3)} ${N(hx)} ${N(hY)}`;
+   arm=P(q,'none',15)+P(q,'none',9.4,W);paw=`<g transform="translate(${N(hx)} ${N(hY)}) rotate(${N(-12+w*2.2)}) scale(${N(k)})">${P('M-8 7C-14 3-14-5-10-7C-10-13-3-14-1-10C2-14 9-12 8-6C13-3 12 5 7 8',W,3)}<path d="M-5 9H4.600V4H-5Z" fill="${W}"/>${P('M-3.600-9.500V-5.500M3.200-9.500V-5.500','none',2.2)}</g>`}
+  this.q('.arm').innerHTML=arm;this.q('.paw').innerHTML=paw;
+  const tt=((t%m.d)+m.d)%m.d;this.q('.front').innerHTML=m.front?m.front(tt,p):''}}
+const make2=(g,who)=>who=='bot'?new Bot2(g):who=='cat'?new Cat3(g):new Human2(g,who);
+
+/* 영상 장면 연기 v2. 한 컷(3초)이 0~3.75, 순환은 4. o.cue: 소품이 나타나는 시각 */
+const REST=[[-46,-44],[46,-44]];
+const live=(o,t)=>{const s=sin(PI2*(t/4+(o.ph||0)*.13)),b=sin(PI2*t/2),dir=Math.sign(o.turn||0)||(o.eye||1);
+ const p={L:[...(o.L||REST[0])],R:[...(o.R||REST[1])],hl:o.hl||'',hR:o.hR||'',mood:o.mood,turn:(o.turn||0)*.5,sq:.013*b,px:2.4*s,rot:1.1*s,hr:-1.6*s,hy:0,look:[0,0],dip:kf(t,0,0,.12,4,.4,0,4,0),dir};
+ let c=0,n=0;for(const q of(o.cue||[])){if(q<.1||q>3.2)continue;c=Math.max(c,bump(t,q-.02,q+.1,q+.62,q+.9));n+=bump(t,q+.05,q+.2,q+.22,q+.5)}
+ p.cue=c;p.look=[dir*.95*c,-.1*c];p.hy+=n*3.5;p.hr+=dir*3.2*c;p.turn+=dir*.22*c*(1-Math.abs(p.turn));return p};
+const say=(t,a,b,s=0)=>{const w=on(t,a,b,.12);return w?clamp(w*(.5+.32*sin(t*21+s)+.26*sin(t*13.3+s*2)),0,1):-1};
+const go=(a,b,u)=>[lerp(a[0],b[0],u)+(b[0]>0?1:-1)*sin(u*Math.PI)*7,lerp(a[1],b[1],u)];
+const half=(r,h,k=.45)=>lerp(r,h,k);
+const pens={R:penR,L:penL};
+/* 짧은 획을 몇 번 긋고, 멈춰 보고, 다시 긋기 */
+const strokes=t=>{const w=on(t,.12,1.02,.1)+on(t,1.5,2.5,.1);return{w,x:w*(6.5*sin(t*15)+4*sin(t*4.4)),y:w*(2.2*cos(t*15)+2*sin(t*3))}};
+const ACTS2={
+hold:o=>t=>{const p=live(o,t),z=kf(t,0,.55,.18,.42,.55,1,4,.55),n=bump(t,1.7,1.95,2.15,2.5),a=[p.L[0]-n*5,p.L[1]-n*13];return mix(p,{L:go(REST[0],a,z),la:kf(t,0,0,.2,7,.5,-7,.8,3,1.1,0,1.75,0,2,-6,2.3,5,2.6,0),R:kf(t,0,REST[1],.95,REST[1],1.35,[62,-72],2.7,[62,-70],3.3,REST[1]),
+ look:t<1.55?[lerp(-.9,p.look[0],p.cue),-.2]:p.look,hr:p.hr+kf(t,0,-3,.6,-6,1.45,-5,1.8,4,3,3,4,-3),rot:p.rot+kf(t,0,0,.2,2,.6,-3,1.6,-2,2,1,4,0),mood:t>1.62&&t<3.5?'happy':o.mood,talk:t>.55&&t<1.55?say(t,.55,1.55):-1})},
+wave:o=>t=>{const p=live(o,t),u=o.R||[91,-114],w=on(t,.6,2.55,.16)*(1-.35*clamp((t-1.2)/1.3,0,1)),s=sin((t-.6)*13.4);return mix(p,{R:kf(t,0,REST[1],.24,[50,-34],.58,u,2.55,u,3.05,[48,-40],3.4,REST[1]).map((v,i)=>v+w*(i?-4.5*(1-s*s)+2:11*s)),L:[p.L[0],p.L[1]+w*2*s],la:w*2.4*s,
+ rot:p.rot+kf(t,0,0,.24,3.5,.62,-5,2.5,-4,3.1,1,3.5,0),px:p.px+kf(t,0,0,.24,3,.62,-4,2.5,-3,3.1,0),dip:p.dip+kf(t,0,0,.24,5,.5,0,4,0)+w*1.6*(1-s),hr:p.hr+kf(t,0,0,.24,-3,.66,8,2.5,6,3.1,0)+w*1.4*s,hy:p.hy+bump(t,2.95,3.12,3.18,3.45)*6,mood:t>.42&&t<3.5?'happy':o.mood})},
+offer:o=>t=>{const p=live(o,t),z=kf(t,0,.5,.16,.38,.5,1,3.45,1,4,.5),two=o.L&&o.R,n=bump(t,1.75,1.98,2.1,2.5),m=bump(t,2.35,2.6,2.7,3.1),d=p.dir,ex=(h,k)=>h&&[h[0]+(h[0]<0?-1:1)*k*7,h[1]-k*7];
+ return mix(p,{L:o.L?go(REST[0],ex(o.L,two?m:n),z):kf(t,0,REST[0],2.1,REST[0],2.45,[-60,-62],3,[-60,-62],3.5,REST[0]),R:o.R?go(REST[1],ex(o.R,n),z):kf(t,0,REST[1],2.1,REST[1],2.45,[60,-62],3,[60,-62],3.5,REST[1]),la:n*-5,ra:n*5+kf(t,0,0,.2,-7,.5,6,.8,-2,1,0),
+ rot:p.rot+d*kf(t,0,0,.16,-2.5,.55,4,1.6,3,2.1,5,2.6,-1,3.6,-1,4,0),px:p.px+d*kf(t,0,0,.16,-2,.55,4,1.7,3,2.6,-1,4,0),hr:p.hr+d*kf(t,0,0,.6,4,1.6,3,2.2,-4,3.4,-4,4,0),look:[lerp(d*kf(t,0,.8,1.35,.8,1.6,0,3.7,0,4,.8),p.look[0],p.cue),p.look[1]],hy:p.hy+n*4,
+ mood:t>1.82&&t<3.6?'happy':o.mood,talk:o.mood=='open'&&t>.4&&t<1.7?say(t,.4,1.7,o.ph||0):-1})},
+present:o=>t=>{const p=ACTS2.hold(o)(t),g=kf(t,0,0,.9,0,1.3,1,2.8,1,3.4,0);return mix(p,{R:lerp(REST[1],[78,-94],g).map((v,i)=>v+(i?-3:5)*g*sin(t*6)),rot:p.rot+g*2,talk:t>.5&&t<1.5?say(t,.5,1.5,1):-1})},
+point:o=>t=>{const p=live(o,t),q0=o.L||[-82,-96],h=[q0[0]*(o.near||.88),q0[1]+(o.drop||8)],t0=t,z=kf(t,0,.35,.2,.12,.46,1.04,.7,1,3.4,1,4,.35),a=bump(t,1.2,1.32,1.34,1.5)+bump(t,1.62,1.74,1.76,1.94);return mix(p,{L:lerp(REST[0],h,z).map((v,i)=>v+(i?-5:-9)*a),R:o.v?bob(REST[1],t):kf(t,0,REST[1],.5,[40,-56],2.2,[40,-56],2.6,[58,-64],3.2,[58,-64],3.7,REST[1]),
+ rot:p.rot+kf(t,0,0,.2,4,.5,-7,2.1,-5,2.5,-2,3.6,0)-a*2,px:p.px+kf(t,0,0,.2,3,.5,-6,2.1,-4,3.6,0),hr:p.hr+kf(t,0,0,.5,-3,2.1,-3,2.45,o.v?-9:6,3.4,o.v?-7:5,4,0),look:t<2.1?[-1,-.25]:t<3.6?[0,0]:[-.6,0],turn:kf(t,0,-.3,.5,-.62,2.05,-.55,2.4,-.1,3.4,-.1,4,-.3),mood:t>(o.v?2.7:2.15)&&t<3.6?'happy':'open',talk:t>.5&&t<2?say(t,.5,2):-1})},
+sketch:o=>t=>{const p=live(o,t),s=strokes(t),f=bump(t,2.55,2.85,3.35,3.85),q=bump(t,1.02,1.14,1.36,1.5);return mix(p,{L:[-37,-52],R:lerp([39+s.x,-53+s.y],[66,-92],f),fR:1,hR:penR,ra:f*-24+s.w*2*sin(t*15),turn:.25-f*.2,look:[lerp(.25+s.x*.05,0,Math.max(f,q)),lerp(.85,-.1,Math.max(f,q))],dip:0,hy:5*(1-Math.max(f,q*.7)),hr:p.hr+s.w*1.2*sin(t*4.4)+q*-5+f*5,rot:p.rot*.6+(1-f)*2.5-f*2,mood:t>2.62&&t<3.85?'happy':'smile'})},
+edit:o=>t=>{const p=live(o,t),s=strokes(t),f=bump(t,2.55,2.85,3.35,3.85),q=bump(t,1.02,1.14,1.36,1.5);return mix(p,{R:[46,-39],L:lerp([-50-s.x,-62+s.y],[-70,-88],f),hl:penL,la:f*20+s.w*2*sin(t*15),turn:-.5+f*.35,look:[lerp(-.85,0,f),lerp(.7,q?-.2:.7,q)*(1-f)],dip:0,hy:4*(1-f),hr:p.hr-3-q*4+f*8,rot:p.rot*.6-3*(1-f),mood:t>2.62&&t<3.85?'happy':'smile'})},
+cheer:o=>t=>{const p=live(o,t),j=(a,d,h)=>{const v=clamp((t-a)/d,0,1);return 4*v*(1-v)*h},y=j(.42,.56,19)+j(1.3,.48,13),air=on(t,.44,.98,.1)+on(t,1.32,1.78,.1);return mix(p,{y:-y,dip:0,px:0,sq:kf(t,0,0,.3,-.13,.44,.09,.7,.02,.96,.05,1.06,-.14,1.3,.06,1.5,.01,1.76,.04,1.86,-.11,2.12,.02,2.4,0,4,0),L:kf(t,0,[-52,-48],.3,[-56,-34],.6,[-88,-114],.95,[-84,-102],1.1,[-76,-86],1.45,[-90,-116],2.5,[-86,-110],3,[-50,-48],4,[-52,-48]),R:kf(t,0,[52,-48],.3,[56,-34],.64,[88,-114],.99,[84,-102],1.14,[76,-86],1.5,[90,-116],2.5,[86,-110],3,[50,-48],4,[52,-48]).map((v,i)=>v+on(t,1.95,2.5,.12)*(i?0:5*sin(t*17))),
+ fl:[-13-air*4,-air*8,air*16],fr:[13+air*4,-air*8,-air*16],hr:p.hr+kf(t,0,0,.3,0,.6,-3,1.1,3,1.6,-4,2.4,4,3.2,0),look:[0,kf(t,0,0,.3,-.8,.7,-.5,1.1,0,4,0)],mood:'happy',turn:0,rot:kf(t,0,0,1.2,0,1.9,-4,2.3,4,2.8,0)})},
+open:o=>t=>{const p=live(o,t),a=kf(t,0,0,.2,.15,.5,-1,1.2,-1,1.5,1,2.25,1,2.55,0,4,0),b=bump(t,2.45,2.7,3.2,3.65);return mix(p,{L:[-74+Math.min(0,a)*10-b*4,-72+Math.min(0,a)*34+Math.max(0,a)*20-b*8],R:[74+Math.max(0,a)*10+b*4,-72-Math.max(0,a)*34-Math.min(0,a)*14-b*8],rot:a*4.5,px:a*4,hr:p.hr+a*7.5,turn:a*.42,look:[a*.95,-.1*Math.abs(a)],dip:p.dip-b*2,mood:t>2.42&&t<3.75?'happy':'open',talk:t<2.35?say(t,.5,2.3):-1})},
+think:o=>t=>{const p=live(o,t),s=(o.turn||1)<0?-1:1,i=t>2.02&&t<3.5,aw=o.away?-1:1,h=kf(t,0,[38,-86],1.85,[38,-86],2.02,[43,-78],2.28,o.low?[70,-62]:[92,-118],3.1,o.low?[70,-60]:[90,-114],3.6,[40,-84],4,[38,-86]),y=(()=>{const v=clamp((t-2.08)/.36,0,1);return 4*v*(1-v)*12})(),r=[s*h[0],h[1]+(t<1.8?1.6*Math.max(0,sin(t*9)):0)],near=Math.abs(h[0])<46,q={look:t<.95?[s*.7,-.9]:t<1.8?[-s*.6,-.9]:[0,0],x:o.away?-11*s:0,hr:kf(t,0,7*s*aw,.95,7*s*aw,1.25,-4*s,1.85,-4*s,2.02,2*s*aw,2.3,-5*s,3.2,-4*s,4,7*s*aw),y:-y,sq:kf(t,0,0,1.8,0,2.02,-.09,2.2,.07,2.46,-.07,2.75,0,4,0),turn:s*kf(t,0,.35,1.8,.35,2.2,0,3.3,0,4,.35)*(o.away?.4:1),px:o.away?p.px*.4:p.px,mood:i?(t<2.42?'wow':'happy'):'smile'};
+ return mix(p,Object.assign(q,s<0?{L:r,fL:near,R:[42,-52]}:{R:r,fR:near,L:[-42,-52]}))},
+shout:o=>t=>{const p=live(o,t),w=on(t,.5,1.12,.09)+on(t,1.48,2.45,.09),u=kf(t,0,0,.36,-1,.54,1.15,1.1,.8,1.36,-.7,1.54,1.2,2.4,.9,2.8,0,4,0);return mix(p,{L:[-50+Math.min(0,u)*4,-52-w*14],R:[p.R[0]+u*7,p.R[1]-Math.max(0,u)*4],hR:`<g transform="scale(${(1+w*(.05+.05*Math.abs(sin(t*19)))).toFixed(3)})">${o.hR}</g>`,ra:w*2.2*sin(t*30),rot:u*6,px:u*4,hr:-u*5,dip:p.dip+Math.max(0,-u)*4,sq:u*.035,talk:w?say(t,.5,2.45,2):-1,mood:w?'open':t>2.5?'happy':'smile',look:[.75,0]})},
+phone:o=>t=>{const p=live(o,t),i=t>1.55&&t<1.98,h=t>=1.98&&t<3.6,n=bump(t,1.95,2.25,3.1,3.6);return mix(p,{L:[p.L[0]+1.4*sin(t*7)*on(t,.2,1.4,.2)-n*3,p.L[1]-kf(t,0,0,1.5,0,1.7,8,2.3,12,3.1,12,3.6,0)],la:n*-6,R:kf(t,0,[46,-44],1.45,[44,-48],1.7,[62,-82],2.3,[70,-84],3.1,[68,-82],3.6,REST[1]),look:h?[0,0]:[-.9,.6],hr:p.hr+kf(t,0,-6,1.5,-6,1.72,2,2.3,5,3.1,5,3.8,-6),hy:kf(t,0,4,1.5,4,1.68,-3,2,0,3.2,0,4,4),sq:p.sq+kf(t,0,0,1.52,-.04,1.68,.05,1.9,0,4,0),mood:i?'wow':h?'happy':'smile'})}};
+const MO2={
+fly:{n:'도우미 봇 · 둥실 인사',g:'친구',who:'bot',d:4,s:'눈으로 먼저 보고, 몸을 기울여 다가와 손을 흔듭니다.',f(t){const w=on(t,.7,2.3,.16);return{x:5*sin(PI2*t/4),y:-62-8*sin(PI2*t/2)-kf(t,0,0,.35,-5,.75,6,1.2,0,4,0),rot:kf(t,0,-3,.35,-5,.8,5,2.3,5,2.8,-3,4,-3),hr:kf(t,0,0,.6,2,2.2,2,2.7,-6,3.5,-6,4,0),look:kf(t,0,[-.6,0],.4,[-.6,0],.55,[.7,-.1],2.4,[.6,-.1],2.6,[-.6,.1],4,[-.6,0]),L:[-34,-4+4*sin(PI2*t/2)],R:lerp([34,-4],[53+7*sin(t*15),-46-3*Math.abs(cos(t*15))],w),eye:t>1.35&&t<2.5?'happy':'open'}}},
+sway:{n:'목도리 고양이 · 꼬리 살랑',g:'친구',who:'cat',d:4,s:'꼬리가 뿌리에서 끝으로 물결치고, 고개를 갸웃하며 웃습니다.',f(t){return{tail:15*sin(PI2*t/2),hr:kf(t,0,-6,.6,-6,.85,9,1.9,9,2.2,-6,4,-6),rot:kf(t,0,0,.7,0,1,2,1.9,2,2.3,-1,4,0),sq:.02*sin(PI2*t/2)+kf(t,0,0,.62,0,.72,-.05,.92,.03,1.2,0,4,0),face:t>.95&&t<2?3:0}}},
+paw:{n:'목도리 고양이 · 앞발 인사',g:'친구',who:'cat',d:4,s:'몸을 낮췄다가 앞발을 들어 흔들고 눈웃음을 짓습니다.',f(t){const w=on(t,.75,2.4,.15);return{tail:17*sin(PI2*t/2),paw:kf(t,0,0,.3,0,.7,1,2.4,1,2.9,0,4,0),pw:w*5*sin(t*15),hr:kf(t,0,0,.4,-3,.8,5,2.4,4.5,3,-3,4,0),rot:kf(t,0,0,.35,-2,.8,3,2.4,3,3,0,4,0),sq:kf(t,0,0,.35,-.09,.6,.05,.9,0,2.6,0,2.9,-.04,3.2,0,4,0),face:t>.75&&t<2.6?3:0}}}};
+for(const k in MO)if(!MO2[k]){const m=MO[k];MO2[k]=Object.assign({},m,/walk|run|skate|warm/.test(k)?{raw:1}:/draw|throw|tea|catch|snowman/.test(k)?{rawHand:1}:{})}
+{const f=MO.warm.f;MO2.warm=Object.assign({},MO2.warm,{s:'어깨를 떨다가 두 장갑으로 볼을 감싸고 하얀 입김을 붑니다.',f(t){const p=f(t),h=x=>kf(t,0,[x*44,-46],.6,[x*36,-84],2.6,[x*36,-84],3.1,[x*44,-46]);return Object.assign(p,{L:h(-1),R:h(1)})}})}
+/* 유자차 상자: 몸에서 조금 떼고 손 위에 올려 글자가 보이게 함. 이전 동작과 비교할 수 있게 원본 ACT는 그대로 둠 */
+const ACT2=ACT.map(o=>o.hl&&o.hl.startsWith('<g transform="translate(-4 4)')&&o.hl.includes('유자차')?Object.assign({},o,{L:[-62,-50],hl:o.hl.replace('<g transform="translate(-4 4)','<g data-palm="1" transform="translate(-10 -10)')}):o);
+/* 목도리 고양이 전신. 얼굴·귀·목도리는 원래 그림 그대로, 팔·다리·앞발·꼬리를 새로 그림. 팔과 꼬리는 몸통 뒤 */
+const catCut=A.cat.map(s=>{const p=s.replace(/^<g[^>]*>|<\/g>$/g,'').match(/<[^>]+\/>/g);return{out:p[0],ear:p[1],face:p.slice(2,-2).filter(x=>!x.includes(BL)).join(''),bl:p.slice(2,-2).filter(x=>x.includes(BL)).join(''),wrap:p[p.length-2],end:p[p.length-1]}});
+const RD=R,CW=5.6,CP=(d,f=W,w=CW)=>P(d,f,w);
+/* 앞발. 위쪽(-y)이 발끝. 팔과 앞발은 윤곽을 먼저, 흰 면을 나중에 그려 하나로 이어짐. m: 'o' 윤곽, 'f' 면과 발가락, 없으면 둘 다 */
+const PAW={'':'M-8 8C-14 3-12.500-14 0-14S14 3 8 8Q0 13-8 8Z',palm:'M-8 9C-14 5-14.500-2-11.500-5C-14.500-11-8-15.500-4.800-11.500C-3.500-17 3.500-17 4.800-11.500C8-15.500 14.500-11 11.500-5C14.500-2 14 5 8 9Q0 13-8 9Z'};
+const catPaw=(h,a,k='',m)=>{const n=v=>(+v).toFixed(1);return `<g transform="translate(${n(h[0])} ${n(h[1])}) rotate(${n(a+90)}) scale(1.28)">${m=='f'?'':P(PAW[k],K,8.6)}${m=='o'?'':`<path d="${PAW[k]}" fill="${W}"/>`+(k=='palm'
+ ?`<path d="M-5.500 4.500C-6-1.500 6-1.500 5.500 4.500C5 8-5 8-5.500 4.500Z" fill="${BL}"/><circle cx="-7.200" cy="-6" r="2.300" fill="${BL}"/><circle cy="-9.200" r="2.300" fill="${BL}"/><circle cx="7.200" cy="-6" r="2.300" fill="${BL}"/>`
+ :P('M-4-12V-6.500M4-12V-6.500','none',2.6))}</g>`};
+function catArm(s,h){const A0=[s*21,-73],dx=h[0]-A0[0],dy=h[1]-A0[1],d=Math.max(1,Math.hypot(dx,dy)),l=Math.max(21,d/1.93),u=Math.sqrt(Math.max(0,l*l-d*d/4)),n=[-dy/d,dx/d],k=n[0]*s*.8+n[1]*.6,z=u*1.3*k/(Math.abs(k)+.15),e=[(A0[0]+h[0])/2+n[0]*z,(A0[1]+h[1])/2+n[1]*z],f=v=>v.toFixed(1),B2=t=>[0,1].map(i=>(1-t)*(1-t)*A0[i]+2*t*(1-t)*e[i]+t*t*h[i]),m1=B2(.66),m2=B2(.83);
+ const q=`M${f(A0[0])} ${f(A0[1])}Q${f(e[0])} ${f(e[1])} ${f(h[0])} ${f(h[1])}`;return{a:Math.atan2(h[1]-e[1],h[0]-e[0])*180/Math.PI,o:P(q,'none',25),f:P(q,'none',14,W),j:`<path d="M${m1.map(f).join(' ')}L${m2.map(f).join(' ')}L${f(h[0])} ${f(h[1])}" fill="none" stroke="${W}" stroke-width="14" stroke-linecap="butt"/>`}}
+const catFoot=(x,y,r,t)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)} 0 -8)">${CP(`M${-15+t*3}-7C${-16+t*3}-19 ${15+t*3}-19 ${16+t*5}-7C${17+t*5} 1 ${-15+t*3} 1 ${-15+t*3}-7Z`)}${P(`M${-4+t*6}-1.500V-7M${5+t*6}-1.500V-7`,'none',3)}</g>`;
+const catSole=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${CP('M-15 2C-17-22 17-22 15 2C14 15-14 15-15 2Z')}<path d="M-7 4C-7-3 7-3 7 4C6 9-6 9-7 4Z" fill="${BL}"/><circle cx="-7.500" cy="-7" r="2.800" fill="${BL}"/><circle cy="-10" r="2.800" fill="${BL}"/><circle cx="7.500" cy="-7" r="2.800" fill="${BL}"/></g>`;
+const catBase={x:0,y:0,rot:0,hr:0,hy:0,sq:0,tail:0,face:0,turn:0,L:[-43,-40],R:[43,-40],kL:'',kR:'',fl:[-16,0,0],fr:[16,0,0],back:0,sit:0,item:'',fL:0,fR:0};
+class Cat3{constructor(g){g.innerHTML=`<g class="back"></g><ellipse class="sh" rx="44" ry="7" fill="${K}" opacity=".13"/><g class="root"><g class="up"><g class="tl"></g><g class="arm"></g></g><g class="lg"></g><g class="up2"><g class="bd"></g><g class="hc"></g><g class="paw"></g></g></g><g class="front"></g>`;this.q=s=>g.querySelector(s)}
+ draw(m,t,g=t){const F=x=>{const o=Object.assign({},catBase,m.f(((x%m.d)+m.d)%m.d));o.fL=o.fL||(o.kL?1:0);o.fR=o.fR||(o.kR?1:0);return o},p=F(t),S=[];for(let i=0;i<TAP;i++)S.push(F(t+.05-i*DT));
+  const sum=(w,fn)=>{let v=0;for(let i=1;i<TAP;i++)v+=w[i]*fn(S[i]);return v},B=BOUNCE,fx=(w,fn)=>fn(p)+(sum(w,fn)-fn(p))*B,N=v=>v.toFixed(2),T=(s,v)=>this.q(s).setAttribute('transform',v);
+  const L=[fx(SP.hx,o=>o.L[0]),fx(SP.hy,o=>o.L[1])],R=[fx(SP.hx,o=>o.R[0]),fx(SP.hy,o=>o.R[1])],sq=fx(SP.sq,o=>o.sq),rot=fx(SP.rot,o=>o.rot),turn=fx(SP.rot,o=>o.turn),hr=fx(SP.head,o=>o.hr),hy=p.hy+clamp((sum(SP.head,o=>o.y)-p.y)*.1*B,-6,6),low=p.sit?18:0;
+  T('.root',`translate(${N(p.x)} ${N(p.y)}) scale(${N(1-sq*.7)} ${N(1+sq)})`);T('.sh',`translate(${N(p.x)} 2) scale(${N(clamp(1+p.y/160,.4,1)*(p.sit?1.2:1))} 1)`);
+  for(const u of['.up','.up2'])T(u,`translate(0 ${low}) rotate(${N(rot)} 0 -30)`);
+  let x=0,y=0,a=-8,d='M0 0';for(let i=1;i<=18;i++){const w=F(t-i*.0233*(m.d>2.5?1:.6)).tail;a-=5.7+w*(.04+i*.0084);const r=a*Math.PI/180;x+=cos(r)*4.13;y+=sin(r)*4.13;d+=`L${N(x)} ${N(y)}`}
+  const tail=`<g transform="translate(${p.back?0:N(22-turn*8)} -32)${p.back?' scale(-1 1)':''}">${P(d,'none',23)}${P(d,'none',12.5,W)}</g>`,al=catArm(-1,L),ar=catArm(1,R);
+  /* 앞에 놓인 앞발(fL·fR)도 팔은 몸통 뒤. 물건을 들거나 볼을 감쌀 때는 앞발만 앞으로 */
+  const one=(s,h,A1,k,fr)=>{const fix=p.item?(s<0?-38:-142):fr&&!k?(s<0?-80:-100):null,a=fix===null?A1.a:fix;return fix!==null?[A1.o+A1.f,catPaw(h,a,k)]:[A1.o+catPaw(h,a,k,'o')+A1.f+catPaw(h,a,k,'f'),fr?catPaw(h,a,k,'o')+A1.j+catPaw(h,a,k,'f'):'']};
+  const [bl,pl]=one(-1,L,al,p.kL,p.fL),[br,pr]=one(1,R,ar,p.kR,p.fR);
+  this.q('.tl').innerHTML=p.back?'':tail;this.q('.arm').innerHTML=bl+br;
+  const leg=(x0,f)=>{const q=`M${N(x0-turn*3)} -32L${N(f[0])} ${N(f[1]-12)}`;return P(q,'none',27)+P(q,'none',16,W)+catFoot(f[0],f[1],f[2],turn)};
+  this.q('.lg').innerHTML=p.sit?'':(turn>=0?[[-15,p.fl],[15,p.fr]]:[[15,p.fr],[-15,p.fl]]).map(([x0,f])=>leg(x0,f)).join('');
+  this.q('.bd').innerHTML=CP('M-22-88C-33-60-37-36-30-26C-24-19 24-19 30-26C37-36 33-60 22-88Z')+(p.back?tail:'')+(p.sit?catSole(-25,-26,-14)+catSole(25,-26,14):'');
+  T('.hc',`translate(${N(turn*4)} ${N(-128+hy)}) rotate(${N(hr)} 0 34) scale(2)`);
+  const bt=(g+1.3)%3.1,blink=!p.face&&bt<.13,c=catCut[p.face||0],fc=blink?c.face.replaceAll('ry="5.500"','ry="1"').replaceAll('r="1.700"','r="0"'):c.face,key=[p.face,blink,p.back,N(turn)].join();
+  if(this.k!==key){this.k=key;const tx=N(turn*5);this.q('.hc').innerHTML=c.wrap+(p.back?'':`<g transform="translate(${N(turn*3)} 0)">${c.end}</g>`)+c.out+(p.back?P('M-7-20V-14M0-21V-13M7-20V-14','none',2.2,G2)+P('M-19 20Q0 29 19 20L17 28Q0 36-17 28Z',RD,2.6)+P('M-3 25L-13 38L-4 38L2 29ZM1 25L12 37L4 39L-2 30Z',RD,2.4):`<g transform="translate(${N(turn*1.5)} 0)">${c.ear}</g><g transform="translate(${N(turn*.6)} 0)">${c.bl}</g><g transform="translate(${tx} 0)">${fc}</g>`)}
+  this.q('.paw').innerHTML=(p.item?`<g transform="translate(${N((L[0]+R[0])/2)} ${N((L[1]+R[1])/2)})">${p.item}</g>`:'')+pl+pr;
+  const tt=((t%m.d)+m.d)%m.d;this.q('.front').innerHTML=m.front?m.front(tt,p):''}}
+const catMug=CP('M-24-23H24V15C24 25-24 25-24 15Z',W,4.6)+`<g transform="translate(0 -1) scale(.52)">${A.cat[3]}</g>`;
+/* 전신 자세 */
+const CATSET=[['서기',{}],['앞발 인사',{R:[70,-100],kR:'palm',face:3,hr:5,rot:-3}],['만세',{L:[-70,-106],R:[70,-106],kL:'palm',kR:'palm',face:3,y:-10,fl:[-20,0,12],fr:[20,0,-12]}],['걷기',{turn:.8,L:[-46,-52],R:[42,-36],fl:[-24,-5,14],fr:[20,0,0],rot:3,tail:8}],['앉기',{sit:1,L:[-40,-34],R:[40,-34],tail:6}],['머그 들기',{L:[-31,-50],R:[31,-50],fL:1,fR:1,item:catMug,face:3}],['볼 감싸기',{L:[-44,-104],R:[44,-104],fL:1,fR:1,face:0,hr:-4}],['깜짝 놀람',{L:[-64,-88],R:[64,-88],kL:'palm',kR:'palm',face:2,y:-4}]];
+const catWave=(o={})=>t=>{const w=on(t,.62,2.45,.15),s=sin((t-.62)*13.5);return Object.assign({tail:14*sin(PI2*t/2),L:kf(t,0,[-43,-40],.3,[-46,-34],.7,[-69,-98],2.45,[-69,-98],2.95,[-46,-44],3.3,[-43,-40]).map((v,i)=>v+w*(i?-2+3*s*s:8*s)+(i?0:(o.reach||0)*w)),kL:t>.45&&t<2.85?'palm':'',R:[43,-40+2*sin(PI2*t/2)],hr:kf(t,0,0,.4,-3,.8,6,2.4,5,3,-3,4,0),rot:kf(t,0,0,.35,-2,.8,3,2.4,3,3,0,4,0),sq:kf(t,0,0,.35,-.08,.6,.04,.9,0,2.6,0,2.9,-.04,3.2,0,4,0),face:t>.7&&t<2.7?3:0},{x:o.x||0})};
+const CN='목도리 고양이 · ',catMo=(n,d,s,f,front)=>({n:CN+n,g:'친구',who:'cat',d,s,f,front});
+Object.assign(MO2,{
+sway:catMo('꼬리 살랑',4,'두 발로 서서 무게를 옮기고, 꼬리를 흔들며 고개를 갸웃합니다.',t=>{const s=sin(PI2*t/4),h=kf(t,0,0,.8,0,1.15,1,2.1,1,2.5,0,4,0);return{tail:15*sin(PI2*t/2),rot:1.6*s,hr:kf(t,0,-5,.6,-5,.85,7,1.9,7,2.2,-5,4,-5),sq:.014*sin(PI2*t/2),turn:.18*s,L:[-43-h*3,-40-h*9+1.5*sin(PI2*t/2)],R:[43+h*3,-40-h*9+1.5*sin(PI2*t/2+.6)],face:t>.95&&t<2.05?3:0}}),
+paw:catMo('앞발 인사',4,'몸을 낮췄다가 앞발을 들어 발바닥을 보이며 흔듭니다.',catWave()),
+paw24:Object.assign(catMo('앞발 인사',4,'',catWave({reach:9,x:5})),{hide:1}),
+hop:Object.assign({},MO.hop,{f(t){const u=kf(t,0,0,.4,-.3,.62,1,.95,1,1.15,0,2,0);return Object.assign(MO.hop.f(t),{L:lerp([-43,-40],[-69,-98],u),R:lerp([43,-40],[69,-98],u),kL:u>.5?'palm':'',kR:u>.5?'palm':'',fl:[-16-u*5,0,u*18],fr:[16+u*5,0,-u*18],turn:.5})}}),
+catwalk:catMo('걷기',1.2,'발을 번갈아 내딛고, 팔은 반대로 흔들립니다.',t=>{const a=PI2*t/1.2,s=sin(a),up=x=>Math.max(0,x);return{turn:.85,y:-3*Math.abs(s),rot:2.5,hr:2*sin(a*2),tail:10*s,L:[-40+s*13,-42-up(s)*5],R:[40-s*13,-42-up(-s)*5],fl:[-12-15*s,-8*up(cos(a)),up(s)*14],fr:[12+15*s,-8*up(-cos(a)),up(-s)*14]}}),
+catjoy:catMo('만세',2.4,'몸을 낮췄다가 두 앞발을 들고 뛰어오릅니다.',t=>{const v=clamp((t-.45)/.6,0,1),u=kf(t,0,0,.3,-.2,.55,1,1.7,1,2.1,0,2.4,0);return{y:-4*v*(1-v)*26,sq:kf(t,0,0,.32,-.15,.5,.09,.8,0,1.05,.04,1.16,-.13,1.4,.02,1.7,0,2.4,0),L:lerp([-43,-40],[-70,-104],u),R:lerp([43,-40],[70,-104],u),kL:u>.4?'palm':'',kR:u>.4?'palm':'',fl:[-16-(v>0&&v<1?5:0),0,v>0&&v<1?14:0],fr:[16+(v>0&&v<1?5:0),0,v>0&&v<1?-14:0],face:t>.45&&t<2?3:0,tail:16*sin(PI2*t/1.2),hr:kf(t,0,0,1.2,0,1.45,4,1.75,-4,2.1,0,2.4,0)}}),
+catmug:catMo('머그 들기',4,'두 앞발로 머그를 감싸 들고 살짝 내밀며 웃습니다.',t=>{const n=kf(t,0,0,1.1,0,1.45,1,2.6,1,3,0,4,0),b=sin(PI2*t/2);return{L:[-31,-50-n*7+b],R:[31,-50-n*7+b],fL:1,fR:1,item:catMug,sq:.012*b+n*.02,hr:kf(t,0,-3,1.1,-3,1.5,5,2.6,5,3,-3,4,-3),face:t>1.35&&t<2.85?3:0,tail:12*b}}),
+catsit:catMo('앉아서 인사',4,'다리를 뻗고 앉아 한쪽 앞발을 흔듭니다.',t=>Object.assign(catWave()(t),{sit:1,rot:1.5*sin(PI2*t/4),R:[42,-34]}))});
+
+Object.assign(ACTS,ACTS2);Object.assign(MO,MO2);make=make2;
+/*동작v2끝*/{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,actors=[...document.querySelectorAll('.actor')].map(g=>{const o=ACT2[+g.dataset.i]||ACT[+g.dataset.i],a=make(g,o.who),m=o.who=='bot'||o.who=='cat'?MO[o.mo]:{d:4,f:ACTS[o.mo](o)};if(o.sit)g.querySelectorAll('.legs,.sh').forEach(e=>e.style.display='none');if(o.who=='bot')g.querySelector('.sh').style.display='none';a.draw(m,(o.ph||0)+1.2,2);return{a,m,o,pic:g.closest('.pic')}});
 const live=new Set,snows=[...document.querySelectorAll('.snow')].map(c=>({c,x:c.getContext('2d'),f:[...Array(+c.dataset.n)].map((_,i)=>[Math.abs(sin(i*127.1+3)*43758.5)%1,Math.abs(sin(i*311.7+7)*24634.6)%1,1.5+i%4*1.1,16+i*7%18])})),seen=new Set;
 function flakes(s,t){const {c,x,f}=s,w=c.clientWidth,h=c.clientHeight,k=Math.min(2,devicePixelRatio||1);if(c.width!=Math.round(w*k)||c.height!=Math.round(h*k)){c.width=w*k;c.height=h*k}x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);x.fillStyle='#fff';for(const[a,b,r,v]of f){x.beginPath();x.arc((a*w+sin(t*.7+a*40)*14+w)%w,(b*h+t*v)%(h+10)-5,r,0,7);x.fill()}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('off',!e.isIntersecting);e.isIntersecting?live.add(e.target):live.delete(e.target)}),{rootMargin:'60px'});document.querySelectorAll('.pic').forEach(e=>io.observe(e));
 const so=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));snows.forEach(s=>{so.observe(s.c);flakes(s,3)});
 let odd=0;function frame(n){const t=n/1000;odd^=1;actors.forEach((a,i)=>{if(live.has(a.pic)&&(a.pic.classList.contains('big')||(i&1)==odd))a.a.draw(a.m,t+(a.o.ph||0),t+i)});if(odd)snows.forEach(s=>seen.has(s.c)&&flakes(s,t));requestAnimationFrame(frame)}
 if(!still)requestAnimationFrame(frame);
-})()</script><script src="analytics.js"></script><script>
+}})()</script><script src="analytics.js"></script><script>
 /* 접수 기간에 맞춰 문구를 바꾼다. 기본 글은 '예정'이고, 내 컴퓨터에서 볼 때만 주소 끝 ?day=2027-01-05 로 미리 볼 수 있다. */
 (()=>{const q=location.protocol==='file:'&&new URLSearchParams(location.search).get('day'),t=q?Date.parse(q+'T12:00:00+09:00'):Date.now(),
 k=t>=Date.parse('2027-02-20T00:00:00+09:00')?'closed':t>=Date.parse('2027-01-04T00:00:00+09:00')?'open':'';
