@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://vipermo15-dotcom.github.io/cgd-recruit-landing/bus-road/">
+<title>디자인으로 가는 길 | 컴퓨터그래픽디자인과</title>
+<meta name="description" content="서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과 2027년 상반기 모집 안내.">
+<meta name="theme-color" content="#ffffff"><meta property="og:title" content="디자인으로 가는 길 | 컴퓨터그래픽디자인과"><meta property="og:description" content="교육비·재료비 무료. 6호선 한강진역 2번 출구에서 걸어서 10분."><meta property="og:type" content="website"><meta property="og:image" content="https://vipermo15-dotcom.github.io/cgd-recruit-landing/bus-road/media/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:P;font-weight:400;font-display:swap;src:url(img/p400.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:800;font-display:swap;src:url(img/p800.woff2) format("woff2")}
+:root{--ink:#1f1a24;--co:#e23f34;--cobg:#fc6d55;--bg:#fff;--tx:#1f1a24;--hill:#ecebea;--road:#e4e2e0;--ln:#1f1a24;--pad:clamp(22px,5vw,84px);--foot:0px}
+.night{--bg:#4d4a6c;--tx:#fff;--co:#ffb3aa;--hill:#5b587c;--road:#3b3856}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:400 18px/1.6 P,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.015em;word-break:keep-all;transition:background .5s,color .5s}
+h1,h2,h3,p,dl,dd,ul{margin:0}b,h1,h2,h3,button,.btn,dt{font-weight:800}a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-90px;background:#fff;color:#1f1a24;padding:10px 14px;z-index:30}.skip:focus{top:12px}
+header{position:relative;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px var(--pad)}
+header b{display:block;font-size:18px;line-height:1.3}header small{font-size:14px;display:block;line-height:1.4}
+#route{display:flex;list-style:none;padding:0;position:relative}#route::before{content:"";position:absolute;left:36px;right:36px;top:12px;border-top:3px solid var(--tx)}
+#route a{position:relative;display:block;width:72px;padding-top:25px;text-align:center;font-size:14px;text-decoration:none;min-height:48px}#route a::before{content:"";position:absolute;left:50%;top:6px;width:9px;height:9px;margin-left:-8px;border:3px solid var(--tx);border-radius:50%;background:var(--bg)}#route a[aria-current]{font-weight:800}#route a[aria-current]::before{background:var(--cobg)}
+h1,h2{font-size:clamp(38px,5vw,78px);line-height:1.14;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(48px,6.6vw,104px)}em{font-style:normal;color:var(--co)}h1 span,h2 span{display:inline-block}
+.tx p{margin-top:.7em;font-size:clamp(17px,1.45vw,22px);max-width:27em}.tx p.k{font-weight:800;font-size:clamp(20px,1.9vw,28px)}.tx p.sm{font-size:15px}
+.subj{list-style:none;padding:0;margin-top:22px;font-weight:800;font-size:clamp(20px,2vw,30px);line-height:1.45}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:3px solid var(--tx);border-radius:10px;background:transparent;color:var(--tx);font:inherit;font-weight:800;text-decoration:none;cursor:pointer}.btn.f,.btn[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.num{display:flex;align-items:flex-end;gap:8px;margin-top:20px;font-weight:800;font-size:30px}.num i{font-style:normal;display:grid;place-items:center;width:.78em;height:1.16em;font-size:clamp(68px,7vw,108px);line-height:1;border:4px solid #1f1a24;border-radius:10px;background:#fff;color:#e23f34}
+.p{position:relative;padding:36px var(--pad) 0}.p img.a{display:block;width:100%;max-width:820px;height:auto;margin:22px auto 0}
+.p::after{content:"";display:block;margin:0 calc(var(--pad)*-1);height:46px;background:var(--road);border-top:4px solid var(--ln)}
+body:not(.night) .d .n,.night .d .dd{display:none!important}
+#bus,#hill{display:none}
+/* 버스 여행: 스크롤에 따라 옆으로 이동 */
+.go #trip{height:calc(var(--n)*105vh)}.go #view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--g:21vh}
+.go header{position:absolute;left:0;right:0;top:0}
+.go #world{display:flex;height:100%;will-change:transform;position:relative;z-index:2}.go .p{flex:0 0 100vw;width:100vw;height:100%;padding:0 var(--pad)}
+.go .p::after{position:absolute;left:0;right:0;bottom:0;margin:0;height:var(--g)}
+.go .p::before{content:"";position:absolute;left:0;right:0;bottom:calc(var(--g)*.36);border-top:5px dashed #fff;z-index:1}.night.go .p::before{border-color:#a6a2c8}
+.go .tx{position:absolute;left:var(--pad);top:15vh;width:38vw;z-index:4}.go .p img.a{position:absolute;right:calc(var(--pad)*.7);bottom:calc(var(--g) - 5px);z-index:3;margin:0;width:auto;height:auto;max-width:51vw;max-height:64vh}
+.go #bus{display:block;position:absolute;z-index:6;left:var(--pad);bottom:3vh;height:27vh;aspect-ratio:1480/848}#bus svg{display:block;width:100%;height:100%;overflow:visible}
+.go #hill{display:block;position:absolute;z-index:1;left:0;bottom:var(--g);height:30vh;width:260vw;fill:var(--hill)}
+@media(min-width:861px){.go .tx .subj{margin-top:16px}.go h1 em{display:block}}
+@media(max-height:599px){.p img.a{width:auto;max-width:100%;max-height:78vh}}
+@media(min-width:861px) and (max-height:780px){.go .tx{top:13.4vh}.go h1{font-size:clamp(44px,6vw,76px)}.go h2{font-size:clamp(34px,4.4vw,56px)}.go .tx p{margin-top:.5em;font-size:17px}.go .tx p.k{font-size:20px}.go .btns{margin-top:16px}.go .btn{min-height:48px}.go .num{margin-top:12px}.go .num i{font-size:64px}.go #bus{height:24vh}}
+@media(min-width:1700px){:root{--pad:clamp(84px,9vw,220px)}.go .p img.a{max-width:46vw;max-height:62vh}}
+.way{display:flex;justify-content:space-between;position:relative;max-width:560px;margin-top:26px;font-size:clamp(18px,1.7vw,23px);line-height:1.35}.way::before{content:"";position:absolute;left:.4em;right:5.3em;top:.36em;border-top:3px solid #1f1a24}.way span{position:relative;width:5.7em}.way i{display:block;width:.86em;height:.86em;border:3px solid #1f1a24;border-radius:50%;background:#fff;margin-bottom:.35em}.way b,.way small{display:block;white-space:nowrap}.way small{font-size:15px}.way strong{position:relative;align-self:flex-start;margin-top:-.42em;padding:.2em .6em;background:#1f1a24;color:#fff;border-radius:8px;white-space:nowrap}#come .in{padding-top:0;padding-bottom:0}#come p{margin-top:20px}
+@media(max-width:860px){.go #trip{height:calc(var(--n)*82vh)}:root{--foot:68px}body{padding-bottom:calc(var(--foot) + env(safe-area-inset-bottom))}#route{display:none}header{padding:14px var(--pad)}
+.go #view{--g:17vh}.go .tx{top:78px;width:auto;right:var(--pad)}.go .p img.a{left:3vw;right:3vw;margin:auto;max-width:94vw;max-height:38vh;bottom:calc(var(--g) + var(--foot) - 4px)}.go .p::after{height:calc(var(--g) + var(--foot))}.go .p::before{bottom:calc(var(--g)*.34 + var(--foot))}.go #bus{height:auto;width:47vw;left:5vw;bottom:calc(var(--foot) + 1vh)}.go #hill{bottom:calc(var(--g) + var(--foot));height:22vh}
+.p:first-of-type .btns{display:none}.btns{margin-top:16px}.subj{margin-top:12px}.tx p{margin-top:.45em;line-height:1.5}.num{margin-top:12px}}
+@media(max-width:860px) and (max-height:740px){.go #view{--g:14.5vh}header{padding-top:10px}.go .tx{top:62px}.go h1{font-size:44px}.go h2{font-size:33px}.go .subj{font-size:18px;margin-top:8px;line-height:1.4}.go .subj li{display:inline}.go .subj li:not(:last-child)::after{content:", "}.go .tx p{font-size:15.5px;line-height:1.4}.go .tx p.k{font-size:18px}.go .tx p.sm{font-size:14px}.go .num{margin-top:8px;font-size:22px}.go .num i{font-size:46px;border-width:3px}.go .btns{margin-top:10px}.go .btn{min-height:46px}.go .p img.a{max-height:32vh}.go #bus{width:40vw}}
+#dock{display:none}@media(max-width:860px){#dock{display:flex;position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);border-top:3px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}#dock a{flex:1;display:grid;place-items:center;min-height:65px;font-weight:800;text-decoration:none}#dock a:first-child{flex:1.7;background:var(--tx);color:var(--bg)}#dock a:focus-visible{outline-offset:-7px}}
+main .s{background:#fff;color:#1f1a24;--tx:#1f1a24;--bg:#fff;--co:#d0342a;position:relative;z-index:7}.in{max-width:1240px;margin:auto;padding:clamp(60px,8vw,110px) var(--pad)}
+#apply .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}#apply img{width:100%;height:auto;display:block}dl{margin-top:26px}dl div{display:flex;gap:18px;padding:9px 0;border-bottom:1px solid #d9d6d3}dt{flex:0 0 5.2em}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:clamp(17px,1.5vw,21px)}caption{text-align:left;font-size:16px;margin-bottom:10px}th,td{text-align:left;vertical-align:top;padding:15px 14px 15px 0;border-top:2px solid #1f1a24}thead th{border-top:0;font-size:1.15em}tbody th{width:7.2em}
+h2.b{font-size:clamp(34px,4vw,58px)}
+#film .in{padding-bottom:0}#film video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:28px;border:3px solid #1f1a24;border-radius:14px;background:#fff}@media(max-width:860px){#film video{aspect-ratio:9/16;max-width:430px;margin-inline:auto}}
+@media(max-width:350px){#subjects table{font-size:14px;letter-spacing:-.03em}#subjects tbody th{width:4.4em}#subjects th,#subjects td{padding-right:6px}}
+#get .in{padding-top:0}.dl{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(24px,5vw,72px);align-items:end}.dl img{display:block;width:100%;height:auto;border:2px solid #d9d6d3}.dl h3{font-size:24px;margin-top:18px}.dl .btns{margin-top:14px}#get .btn{min-height:50px;padding:0 20px}@media(max-width:860px){.dl{grid-template-columns:1fr;gap:44px}.dl li:first-child img{max-width:300px}}
+details{border-top:2px solid #1f1a24}details:last-child{border-bottom:2px solid #1f1a24}summary{cursor:pointer;font-weight:800;font-size:20px;padding:18px 0;min-height:44px}details p{padding:0 0 20px;max-width:44em}
+footer{background:#ecebea;color:#1f1a24;position:relative;z-index:7;font-size:16px;padding:30px var(--pad) 44px}footer nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:12px}footer nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:860px){#apply .in{grid-template-columns:1fr}#apply img{max-width:420px;margin:auto}tbody th{width:5em}th,td{padding-right:8px}}
+</style></head><body>
+<a class="skip" href="#apply">모집 안내로 건너뛰기</a>
+<main><div id="trip"><div id="view">
+<header><div><b>컴퓨터그래픽디자인과</b><small>서울시 기술교육원 중부캠퍼스</small></div><nav aria-label="노선도"><ol id="route"></ol></nav></header>
+<svg id="hill" viewBox="0 0 2600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0,400V290C90,250 140,190 210,196S300,120 360,110S430,190 500,180S600,70 670,62S760,170 830,190S960,240 1040,214S1160,120 1230,128S1330,210 1420,196S1520,80 1600,74S1700,180 1790,186S1910,130 1980,140S2100,230 2190,214S2320,110 2400,120S2520,210 2600,230V400Z"/></svg>
+<div id="world">
+<section class="p" data-s="출발"><div class="tx"><h1><span>디자인으로</span> <em><span>가는 길</span></em></h1><p class="k">교육비·재료비 무료</p><p data-open="2027년 상반기 접수 중, 2월 19일까지" data-closed="2027년 상반기 접수가 끝났습니다">2027년 상반기 접수 1월 4일 ~ 2월 19일 예정</p><p>6호선 한강진역에서 걸어서 10분</p><div class="btns"><a class="btn f" href="#apply">신청 안내</a><a class="btn" href="tel:02-361-5936">전화 문의</a></div></div>
+<img class="a" width="1467" height="938" srcset="img/hero-900.webp 900w, img/hero.webp 1467w" sizes="(max-width:860px) 76vw, 51vw" src="img/hero.webp" alt="남산 아래 동네. 기와집과 장독대, 붉은 벽돌집, 감나무, 전봇대 위 까치" fetchpriority="high"></section>
+<section class="p" data-s="접수"><div class="tx"><h2 id="cdh"><span>접수 시작을</span> <em><span>기다리고 있어요</span></em></h2><div class="num" id="cd"></div><p class="k" data-open="2월 19일까지 접수합니다" data-closed="다음 모집은 학과로 문의해 주세요">1월 4일부터 2월 19일까지 접수 예정</p><p data-closed="">예약접수를 하신 분도 이 기간에 다시 접수해 주세요.</p></div>
+<img class="a" width="1412" height="775" srcset="img/stop-900.webp 900w, img/stop.webp 1412w" sizes="(max-width:860px) 76vw, 51vw" src="img/stop.webp" alt="마을버스 정류장에서 기다리는 사람들과 붕어빵 수레" loading="lazy"></section>
+<section class="p d" data-s="시간"><div class="tx"><h2><span>낮에 탈까요,</span> <em><span>밤에 탈까요?</span></em></h2><div class="btns" role="group" aria-label="수업 시간 고르기"><button class="btn" data-m="day" aria-pressed="true">주간</button><button class="btn" data-m="night" aria-pressed="false">야간</button></div><div class="dd"><p class="k">5개월, 월~금 09:00~16:30</p><p>점심을 제공합니다.</p></div><div class="n"><p class="k">6개월, 월~금 18:30~21:40</p><p>직장인과 학생도 지원할 수 있습니다.</p></div></div>
+<img class="a dd" width="1512" height="928" srcset="img/day-900.webp 900w, img/day.webp 1512w" sizes="(max-width:860px) 76vw, 51vw" src="img/day.webp" alt="햇살이 드는 낮 수업. 학생과 안경 쓴 수강생이 그림을 그린다" loading="lazy"><img class="a n" width="1455" height="988" srcset="img/night-900.webp 900w, img/night.webp 1455w" sizes="(max-width:860px) 76vw, 51vw" src="img/night.webp" alt="달이 뜬 저녁 수업. 퇴근한 직장인과 가게 주인이 그림을 그린다" loading="lazy"></section>
+<section class="p d" data-s="기본기"><div class="tx"><h2><span>이번 정류장은</span> <em><span>기본기입니다</span></em></h2><ul class="subj dd"><li>디자인 기초</li><li>일러스트레이터</li><li>포토샵</li></ul><ul class="subj n"><li>색채학</li><li>일러스트레이터</li><li>포토샵</li></ul><p class="sm">정류장은 과목을 분야별로 묶은 것이며, 실제 수업 순서와 다를 수 있습니다.</p></div>
+<img class="a" width="1422" height="965" srcset="img/basic-900.webp 900w, img/basic.webp 1422w" sizes="(max-width:860px) 76vw, 51vw" src="img/basic.webp" alt="커다란 연필로 곡선을 그리는 수강생과 도형을 쌓는 학생" loading="lazy"></section>
+<section class="p d" data-s="작업실"><div class="tx"><h2><span>이번 정류장은</span> <em><span>작업실입니다</span></em></h2><ul class="subj dd"><li>AI 브랜드 편집 디자인</li><li>로고·패키지</li><li>캐릭터 굿즈</li></ul><ul class="subj n"><li>인디자인, 캘리그라피</li><li>제품 사진 촬영</li><li>이모티콘</li></ul></div>
+<img class="a dd" width="1380" height="897" srcset="img/makeday-900.webp 900w, img/makeday.webp 1380w" sizes="(max-width:860px) 76vw, 51vw" src="img/makeday.webp" alt="보자기로 싼 상자, 잡지, 고양이가 그려진 가방과 머그를 진열한 작은 가게" loading="lazy"><img class="a n" width="1507" height="575" srcset="img/makenight-900.webp 900w, img/makenight.webp 1507w" sizes="(max-width:860px) 76vw, 51vw" src="img/makenight.webp" alt="한지에 붓으로 쓰는 사람, 달항아리를 찍는 사람, 고양이 이모티콘" loading="lazy"></section>
+<section class="p d" data-s="AI"><div class="tx"><h2><span>초안은 AI가,</span> <em><span>최종은 사람이</span></em></h2><ul class="subj dd"><li>AI 광고 콘텐츠</li><li>AI 자동화</li><li>SNS 숏폼</li></ul><ul class="subj n"><li>AI 광고 자동화</li><li>영상 편집</li><li>숏폼</li></ul><p>시안을 고르고 사실과 저작권을 확인하는 일은 사람이 합니다.</p></div>
+<img class="a" width="1396" height="923" srcset="img/ai-900.webp 900w, img/ai.webp 1396w" sizes="(max-width:860px) 76vw, 51vw" src="img/ai.webp" alt="로봇이 내민 시안 세 장 가운데 고양이 그림을 고르는 수강생" loading="lazy"></section>
+<section class="p d" data-s="포트폴리오"><div class="tx"><h2><span>내리실 때</span> <em><span>포트폴리오를</span></em> <span>챙겨 가세요</span></h2><ul class="subj dd"><li>산학협력 프로젝트</li><li>포트폴리오</li></ul><ul class="subj n"><li>자격증</li><li>포트폴리오</li></ul><div class="btns"><a class="btn f" href="#apply">신청 안내</a></div></div>
+<img class="a" width="1489" height="910" srcset="img/finale-900.webp 900w, img/finale.webp 1489w" sizes="(max-width:860px) 76vw, 51vw" src="img/finale.webp" alt="기와지붕 전시관 앞에서 작품을 걸고 함께 기뻐하는 수강생들" loading="lazy"></section>
+</div>
+<div id="bus" aria-hidden="true"><svg viewBox="0 0 1476 838"><image href="img/bus.webp" width="1476" height="838"/><text x="1142" y="99" text-anchor="middle" font-family="P,sans-serif" font-weight="800" font-size="70" letter-spacing="-2" fill="#1f1a24">디자인행</text><g class="w" data-x="284" data-y="715"><circle cx="284" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(0 284 715)"/><circle cx="284" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(72 284 715)"/><circle cx="284" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(144 284 715)"/><circle cx="284" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(216 284 715)"/><circle cx="284" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(288 284 715)"/></g><g class="w" data-x="1202" data-y="715"><circle cx="1202" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(0 1202 715)"/><circle cx="1202" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(72 1202 715)"/><circle cx="1202" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(144 1202 715)"/><circle cx="1202" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(216 1202 715)"/><circle cx="1202" cy="674.1" r="6.6" fill="#1f1a24" transform="rotate(288 1202 715)"/></g></svg></div>
+</div></div>
+<section class="s" id="film"><div class="in"><h2 class="b"><span>30초로</span> <em><span>먼저 타 보세요</span></em></h2><p style="margin-top:14px">소리 없는 영상입니다. 영상 속 접수 날짜는 예정이며, 확정 일정은 모집 공고에서 확인해 주세요.</p>
+<video id="v" controls muted loop playsinline preload="none" aria-label="디자인으로 가는 길 30초 영상. 마을버스가 동네, 정류장, 낮과 밤 교실, 작업실을 지나 전시관에 도착한다"></video><noscript><p><a href="media/road-wide.mp4">영상 보기</a></p></noscript></div></section>
+<section class="s" id="apply"><div class="in"><div><h2 class="b"><span>어서 타세요.</span> <em><span>처음이어도 괜찮아요</span></em></h2><p style="margin-top:18px;max-width:30em">글자와 색 같은 기본기부터 시작합니다. 배우고 싶은 이유와 만들고 싶은 것을 자기소개서에 적어 주세요.</p>
+<dl><div><dt>접수</dt><dd data-open="2월 19일까지 접수 중" data-closed="접수가 끝났습니다">1월 4일 ~ 2월 19일 예정</dd></div><div><dt>개강</dt><dd>2027년 3월 2일 예정</dd></div><div><dt>대상</dt><dd>15세 이상 서울시민</dd></div><div><dt>인원</dt><dd>주간·야간 각 30명</dd></div><div><dt>교육비</dt><dd>무료. 교재비·실습비·재료비 포함</dd></div><div><dt>준비 서류</dt><dd>면접 때 주민등록초본 1통 (모집공고일 이후 발급)</dd></div></dl>
+<div class="btns"><a class="btn f" href="https://jb.seoultechedu.kr/apply.php" target="_blank" rel="noopener">공식 접수 페이지</a><a class="btn" href="tel:02-361-5936">02-361-5936</a></div><p style="margin-top:16px;font-size:16px">모집공고일 기준으로 서울시에 주민등록이 되어 있어야 합니다. 확정 일정과 서류는 모집 공고에서 확인해 주세요.</p></div>
+<img width="1341" height="909" srcset="img/apply-900.webp 900w, img/apply.webp 1341w" sizes="(max-width:860px) 76vw, 51vw" src="img/apply.webp" alt="손을 내밀어 반기는 수강생과 고양이, 봉투를 물고 오는 까치" loading="lazy"></div></section>
+<section class="s" id="come"><div class="in"><h2 class="b"><span>한강진역에서</span> <em><span>걸어서 10분</span></em></h2><div class="way"><span><i></i><b>한강진역</b><small>6호선 2번 출구</small></span><strong>걸어서 10분</strong><span><i></i><b>중부캠퍼스</b><small>한남대로 136</small></span></div><p>버스는 블루스퀘어 또는 중부기술교육원 정류장에서 내립니다. 간선 110, 142, 144, 402, 407, 420번, 지선 3011, 6211번이 섭니다.</p><div class="btns"><a class="btn" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EB%82%A8%EB%8C%80%EB%A1%9C%20136" target="_blank" rel="noopener">지도에서 보기</a></div></div></section>
+<section class="s" id="subjects"><div class="in"><h2 class="b">주간과 야간, 한눈에</h2><table><thead><tr><th scope="col">분야</th><th scope="col">주간 5개월</th><th scope="col">야간 6개월</th></tr></thead><tbody>
+<tr><th scope="row">편집디자인</th><td>AI 브랜드 편집 디자인</td><td>인디자인, 캘리그라피</td></tr><tr><th scope="row">그래픽</th><td>디자인 기초, 일러스트레이터, 포토샵</td><td>색채학, 일러스트레이터, 포토샵</td></tr><tr><th scope="row">브랜드·광고</th><td>브랜드 기획, 로고·패키지, 온라인 광고, 랜딩페이지</td><td>제품 사진 촬영, SNS 마케팅</td></tr><tr><th scope="row">영상</th><td>SNS 숏폼</td><td>영상 편집, 숏폼</td></tr><tr><th scope="row">캐릭터</th><td>캐릭터 굿즈</td><td>이모티콘</td></tr><tr><th scope="row">AI</th><td>AI 광고 콘텐츠, AI 자동화</td><td>AI 광고 자동화</td></tr><tr><th scope="row">취업 준비</th><td>산학협력 프로젝트, 포트폴리오</td><td>자격증, 포트폴리오</td></tr></tbody></table>
+<div style="margin-top:64px"><details><summary>디자인을 해 본 적이 없어도 되나요?</summary><p>지원 자격에 디자인 경력 조건은 안내돼 있지 않습니다. 기본기부터 시작합니다.</p></details><details><summary>직장에 다니면서 배울 수 있나요?</summary><p>야간 과정은 월요일부터 금요일까지 18:30~21:40에 수업합니다. 직장인과 학생도 지원할 수 있습니다.</p></details><details><summary>출석이 중요한가요?</summary><p>출석률이 부족하면 수료할 수 없습니다. 다닐 수 있는 시간인지 먼저 확인해 주세요.</p></details></div></div></section>
+<section class="s" id="get"><div class="in"><h2 class="b">포스터와 리플렛 받기</h2><ul class="dl"><li><img src="media/poster-thumb.jpg" alt="디자인으로 가는 길 포스터. 마을버스와 커다란 연필을 든 수강생, 한강진역에서 걸어서 10분" width="560" height="792" loading="lazy"><h3>A3 포스터</h3><div class="btns"><a class="btn f" href="media/poster-road.pdf" download="CGD_포스터_디자인으로가는길_A3.pdf">인쇄용 PDF</a><a class="btn" href="media/poster-road.jpg" download="CGD_포스터_디자인으로가는길_A3.jpg">이미지</a></div></li>
+<li><img src="media/leaflet-thumb.jpg" alt="3단 리플렛 바깥면. 지원 전 확인할 내용, 접수 일정, 표지" width="1000" height="707" loading="lazy"><h3>3단 리플렛</h3><div class="btns"><a class="btn f" href="media/leaflet-road-phone.pdf" target="_blank" rel="noopener">휴대폰으로 보기</a><a class="btn" href="media/leaflet-road-a4.pdf" download="CGD_리플렛_디자인으로가는길_A4.pdf">A4 인쇄용</a></div></li></ul></div></section>
+</main>
+<footer><nav aria-label="학과 채널"><a href="https://www.instagram.com/jbedu_cg">인스타그램</a><a href="https://www.youtube.com/@jbedu_cg">유튜브</a><a href="https://blog.naver.com/appletree_99">네이버 블로그</a><a href="https://www.threads.net/@jbedu_cg">스레드</a></nav><p>서울시 기술교육원 중부캠퍼스 컴퓨터그래픽디자인과. 서울시 용산구 한남대로 136</p><p>그림은 AI로 만들었고, 최종 확인은 사람이 합니다.</p></footer>
+<div id="dock"><a href="#apply">신청 안내</a><a href="tel:02-361-5936">전화</a></div>
+<script>
+(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],D=document.documentElement,B=document.body;
+/* 날짜 문구. 내 컴퓨터에서 볼 때만 ?day=2027-01-05 로 미리 본다 */
+const q=new URLSearchParams(location.search),day=location.protocol==='file:'&&q.get('day'),t=day?Date.parse(day+'T12:00:00+09:00'):Date.now(),S=Date.parse('2027-01-04T00:00:00+09:00'),E=Date.parse('2027-02-20T00:00:00+09:00'),k=t>=E?'closed':t>=S?'open':'';
+if(k)$$('[data-'+k+']').forEach(e=>e.textContent=e.dataset[k]);
+const kd=x=>Math.floor((x+324e5)/864e5),n=k==='open'?kd(E)-1-kd(t):kd(S)-kd(t),h=$('#cdh'),c=$('#cd');
+const H=(a,b)=>h.innerHTML=`<span>${a}</span> <em><span>${b}</span></em>`,num=n=>c.innerHTML=[...String(n)].map(d=>`<i>${d}</i>`).join('')+'<span>일 남았어요</span>';
+if(k==='closed'){H('이번 접수는','끝났습니다');c.remove()}else if(k==='open'){if(n>0){H('접수 마감까지','서둘러 타세요');num(n)}else{H('오늘이','접수 마지막 날입니다');c.remove()}}else{H('접수 시작을','기다리고 있어요');num(n)}
+if(k==='closed')$('#get').remove();
+/* 영상: 넓은 화면은 가로판, 휴대폰은 세로판. 화면에 들어오면 재생 */
+const v=$('#v'),mq=matchMedia('(max-width:860px)'),src=()=>{const n=mq.matches?'tall':'wide';if(v.dataset.n===n)return;const p=!v.paused;v.dataset.n=n;v.poster=`media/poster-${n}.jpg`;v.src=`media/road-${n}.mp4`;if(p)v.play().catch(()=>{})};src();mq.addEventListener('change',src);
+let mine=true;v.addEventListener('pause',()=>{if(!v.dataset.auto)mine=false});if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(e=>{const i=e.at(-1).isIntersecting;v.dataset.auto='1';if(i){if(mine)v.play().catch(()=>{})}else v.pause();setTimeout(()=>delete v.dataset.auto,100)},{threshold:.4}).observe(v);
+/* 주간·야간 */
+const setM=m=>{B.classList.toggle('night',m==='night');$$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};$$('[data-m]').forEach(b=>b.onclick=()=>setM(b.dataset.m));if(q.get('m')==='night')setM('night');
+/* 버스 여행 */
+const P=$$('.p'),N=P.length,trip=$('#trip'),world=$('#world'),hill=$('#hill'),bus=$('#bus'),wh=$$('#bus .w'),R=$('#route');
+P.forEach((s,i)=>R.insertAdjacentHTML('beforeend',`<li><a href="#s${i}" data-i="${i}">${s.dataset.s}</a></li>`));const RA=$$('#route a');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let on=false,p=0,W=1,cur=-1,raf=0;
+const top=()=>trip.getBoundingClientRect().top+scrollY,len=()=>trip.offsetHeight-innerHeight;
+/* 정류장마다 잠시 머문다 */
+const ease=x=>{const i=Math.min(N-1,Math.floor(x)),r=Math.min(1,Math.max(0,(x-i-.28)/.44));return Math.min(N-1,i+r*r*(3-2*r))};
+function draw(){raf=0;if(!on)return;const x=Math.min(1,Math.max(0,(scrollY-top())/len()))*(N-1);p=ease(x);world.style.transform=`translate3d(${-p*W}px,0,0)`;hill.style.transform=`translate3d(${-p*W*.22}px,0,0)`;
+const mv=Math.abs(p-Math.round(p))>.002,bw=bus.offsetWidth;bus.style.transform=`translate3d(${p/(N-1)*W*.035}px,${mv?Math.sin(p*46)*2:0}px,0)`;const a=p*W/(bw*.081)*57.3;wh.forEach(e=>e.setAttribute('transform',`rotate(${a%360} ${e.dataset.x} ${e.dataset.y})`));
+const i=Math.round(p);if(i!==cur){cur=i;RA.forEach((e,j)=>j===i?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'))}}
+const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)},goTo=(i,s)=>on?scrollTo({top:top()+len()*i/(N-1),behavior:s||(calm.matches?'auto':'smooth')}):P[i].scrollIntoView();
+function mode(){const f=on?p:0;on=!calm.matches&&innerHeight>=600;B.classList.toggle('go',on);trip.style.setProperty('--n',N);W=$('#view').clientWidth;if(!on){world.style.transform='';}draw()}
+RA.forEach(a=>a.onclick=e=>{e.preventDefault();goTo(+a.dataset.i)});
+/* 키보드로 이동해도 화면 밖 단추가 가려지지 않게 */
+world.addEventListener('focusin',e=>{if(!on)return;$('#view').scrollLeft=0;const i=P.indexOf(e.target.closest('.p'));if(i>=0&&Math.abs(p-i)>.3)goTo(i,'auto')});
+$('#view').addEventListener('scroll',e=>{e.currentTarget.scrollLeft=0});
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',mode);calm.addEventListener('change',mode);mode();
+if(q.get('s'))requestAnimationFrame(()=>goTo(+q.get('s'),'auto'));
+})();
+</script></body></html>
