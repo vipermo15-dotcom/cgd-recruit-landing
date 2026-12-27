@@ -18,8 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/chair.png">
 <style>
-@font-face{font-family:P;font-weight:800;src:url(pretendard-800b.woff2) format("woff2");font-display:swap}
-@font-face{font-family:P;font-weight:400;src:url(pretendard-400b.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:800;src:url(pretendard-800c.woff2) format("woff2");font-display:swap}
+@font-face{font-family:P;font-weight:400;src:url(pretendard-400c.woff2) format("woff2");font-display:swap}
 :root{--bg:#0b0807;--text:#f4ebe0;--dim:#c4b6a6;--pink:#eda3ae;--lamp:#ffcf8a;--line:#4a3b2f}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
@@ -71,6 +71,8 @@ dt{white-space:nowrap}
 .apply .txt{position:relative;margin-left:54%;padding:80px 0}
 footer{color:var(--dim);font-size:15px;padding:40px 0 56px}
 footer p+p{margin-top:6px}
+.film.more .w{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
+.film .meta{margin-top:26px;font-weight:800}
 @media(max-width:1080px){
  body{font-size:17px}
  header{min-height:0;display:block}
@@ -78,7 +80,7 @@ footer p+p{margin-top:6px}
  .first{padding:0 0 56px;margin-top:-34px}
  .top{padding:12px 0}
  .film,.try,.grow{padding:56px 0}
- .film .w,.try .w,.grow .w{grid-template-columns:minmax(0,1fr)}
+ .film .w,.film.more .w,.try .w,.grow .w{grid-template-columns:minmax(0,1fr)}
  .room{order:-1}
  .pic{max-width:640px;margin:auto}.room{width:100%;max-width:560px;margin:auto}
  .film video{max-width:440px;margin:auto}
@@ -118,6 +120,11 @@ footer p+p{margin-top:6px}
   <div class="go"><button class="btn full" id="put">놓기</button><a class="btn full" id="next" href="#apply" hidden>내 자리 알아보기</a><button class="btn" id="again" hidden>다시 놓기</button></div></div>
  <div class="room" id="room" style="--x:5;--h:13"><img class="plate" src="img/plate.jpg" width="941" height="1160" alt="의자 하나가 빠진 작은 교실 모형"><i id="shade"></i><img id="seat" src="img/chair.png" alt="" draggable="false"></div>
 </div></section>
+<section class="film more" id="sandwich"><div class="w">
+ <div><h2>샌드위치도<br>함부로 만지지 않습니다</h2><p class="lead">초록은 숨이 살아 있어야 하고, 노랑은 1밀리미터도 양보하지 않습니다. 그런데 한입 무는 순간, 일이 달라집니다.</p>
+  <p class="meta">샌드위치 아닙니다, 29초. 소리를 켜고 보세요.</p><p class="note">AI로 만든 영상입니다.</p></div>
+ <video id="v2" controls playsinline preload="none" poster="img/sandwich.jpg" src="sandwich-29.mp4" aria-label="샌드위치 아닙니다, 29초 영상. 음악이 나오고 자막이 있습니다."></video>
+</div></section>
 <section class="grow"><div class="w">
  <img class="soft" src="img/goods.jpg" width="941" height="1230" loading="lazy" alt="작은 교실 모형 옆에 캐릭터가 그려진 액자와 머그, 스티커가 놓여 있다">
  <div><h2>작은 자리 하나에서<br>캐릭터가 자랍니다</h2><p class="lead">그림 한 장이 액자와 머그, 스티커가 됩니다. 낮과 저녁 중에 맞는 시간을 고르세요.</p>
@@ -155,6 +162,7 @@ copy('주소를 복사했습니다. 카카오톡 대화창에 붙여 넣으세�
 const $=s=>document.querySelector(s),V=$('#v'),room=$('#room'),r=$('#r'),say=$('#say');
 function from(t){V.scrollIntoView({block:'center'});const go=()=>{V.currentTime=t;V.play().catch(()=>{})};V.readyState?go():(V.addEventListener('loadedmetadata',go,{once:true}),V.load())}
 $('#play').onclick=()=>from(0);
+const W=$('#v2');V.addEventListener('play',()=>W.pause());W.addEventListener('play',()=>V.pause());
 document.querySelectorAll('.scenes button').forEach(b=>b.onclick=()=>from(+b.dataset.t));
 const N=['','한','두','세','네','다섯','여섯','일곱'],set=(k,v)=>room.style.setProperty(k,v);let done=false,timer;
 const move=()=>{if(done)return;clearTimeout(timer);set('--x',r.value);set('--h',13)};
