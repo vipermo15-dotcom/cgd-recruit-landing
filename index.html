@@ -242,10 +242,10 @@ all.forEach(e=>{e.addEventListener('pointerenter',ev=>ev.pointerType==='mouse'&&
 <div class="cols two"><div><h3>야간 · 광고콘텐츠 제작과 캐릭터 IP</h3>캐릭터를 기획해 이모티콘으로 만들고, 제품 사진과 SNS 광고를 제작합니다.</div><div><h3>주간 · 굿즈 디자인</h3>캐릭터와 그래픽을 굿즈로 디자인합니다.</div></div>
 <p class="note">판매나 수익을 보장하지 않습니다.</p></div></section>
 
-<section id="video" data-observe="video"><div class="wrap"><p class="kicker">학과 소개 영상</p><h2>90초 본편과<br><em>30초 숏폼</em></h2>
-<div class="vgrid"><figure><video id="promoVideo" controls playsinline preload="metadata" poster="media/poster.jpg" src="media/promo_jan_90s_narration.mp4"></video><figcaption>90초 본편 · 나레이션·배경음악·효과음</figcaption>
-<div class="chap" role="group" aria-label="영상 구간 이동"><button type="button" data-t="0">소개</button><button type="button" data-t="9">배우는 것</button><button type="button" data-t="26">AI 에이전트</button><button type="button" data-t="46">콘텐츠 마케팅</button><button type="button" data-t="62">캐릭터 IP</button><button type="button" data-t="76">모집 안내</button></div></figure>
-<figure class="short"><video controls playsinline preload="metadata" poster="media/poster_short.jpg" src="media/short_jan_30s_9x16.mp4" aria-label="30초 세로 숏폼 영상"></video><figcaption>30초 세로 숏폼</figcaption></figure></div>
+<section id="video" data-observe="video"><div class="wrap"><p class="kicker">학과 소개 영상</p><h2>60초 본편과<br><em>30초 숏폼</em></h2>
+<div class="vgrid"><figure><video id="promoVideo" controls playsinline preload="metadata" poster="media/poster_60s_iso.jpg" src="media/promo_60s_iso.mp4" aria-label="60초 학과 소개 영상"></video><figcaption>60초 본편 · 나레이션·배경음악</figcaption>
+<div class="chap" role="group" aria-label="영상 구간 이동"><button type="button" data-t="0">소개</button><button type="button" data-t="8">편집디자인</button><button type="button" data-t="17">광고·영상</button><button type="button" data-t="25">캐릭터</button><button type="button" data-t="33">AI 에이전트</button><button type="button" data-t="41">주간·야간</button><button type="button" data-t="47.5">교육비 무료</button><button type="button" data-t="52.5">모집 안내</button></div></figure>
+<figure class="short"><video controls playsinline preload="metadata" poster="media/poster_short_iso.jpg" src="media/short_30s_iso_9x16.mp4" aria-label="30초 세로 숏폼 영상"></video><figcaption>30초 세로 숏폼</figcaption></figure></div>
 <p style="margin-top:24px"><a style="display:inline-block;font-weight:700;text-decoration:underline;text-underline-offset:4px" href="./series/">45초 영상 시리즈 「시작은 늘 심각합니다」 보기</a></p>
 <p class="note">소리가 나오는 영상입니다. 화면 글자에 나레이션 내용이 함께 나옵니다. 이미지·나레이션·음악은 AI 도구로 제작했습니다. 모집 일정은 공식 안내를 확인해 주세요.</p></div></section>
 <script>(()=>{const v=document.getElementById('promoVideo');document.querySelectorAll('#video .chap button').forEach(b=>b.addEventListener('click',()=>{v.currentTime=+b.dataset.t;v.play()}))})();</script>
