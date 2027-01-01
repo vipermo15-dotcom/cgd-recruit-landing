@@ -113,7 +113,7 @@ header .w{min-height:58px;gap:10px}.brand{font-size:17px}.sw button{min-width:52
 <div class="pan" data-p="day"><div class="ph"><img src="work_day.webp" width="1000" height="1000" loading="lazy" alt="같은 무늬를 넣은 상자와 쇼핑백, 명함, 노트북 화면"></div><div><h2>주간 5개월</h2><div class="time en">09:00<br>– 16:30</div><ul class="facts"><li>월~금</li><li>30명</li><li>3월~7월</li><li>점심 제공 예정</li></ul><h3>로고에서 랜딩페이지까지</h3><p class="d">직접 기획한 브랜드의 로고와 패키지를 만듭니다. 같은 색과 글꼴로 온라인 광고와 랜딩페이지까지 이어 갑니다.</p><div class="acts" style="margin-top:20px"><button class="txt" data-m="night">야간 수업도 보기</button></div></div></div>
 <div class="pan" data-p="night" hidden><div class="ph"><img src="work_night.webp" width="1000" height="1000" loading="lazy" alt="어두운 방에서 스마트폰으로 제품을 찍는 촬영대"></div><div><h2>야간 6개월</h2><div class="time en">18:30<br>– 21:40</div><ul class="facts"><li>월~금</li><li>30명</li><li>3월~8월</li><li>저녁 수업</li></ul><h3>사진 한 장에서 짧은 영상까지</h3><p class="d">제품을 촬영하고 사진을 보정합니다. 장면 순서와 자막을 다듬어 SNS에 올릴 짧은 영상을 완성합니다.</p><div class="acts" style="margin-top:20px"><button class="txt" data-m="day">주간 수업도 보기</button></div></div></div>
 <div class="tbl"><h3>무엇을 배우는지 나란히 보기</h3><table><colgroup><col class="k"><col><col></colgroup><thead><tr><th scope="col"><span class="small">분야</span></th><th scope="col" data-c="day">주간</th><th scope="col" data-c="night">야간</th></tr></thead><tbody>
-<tr><th scope="row">편집</th><td data-c="day">AI 브랜드 편집 디자인</td><td data-c="night">인디자인, 캘리그라피</td></tr>
+<tr><th scope="row">편집</th><td data-c="day">AI 브랜드 편집 디자인</td><td data-c="night">인디자인</td></tr>
 <tr><th scope="row">그래픽</th><td data-c="day">디자인 기초, 일러스트레이터, 포토샵</td><td data-c="night">색채학, 일러스트레이터, 포토샵</td></tr>
 <tr><th scope="row">브랜드·광고</th><td data-c="day">브랜드 기획, 로고·패키지, 온라인 광고, 랜딩페이지</td><td data-c="night">제품 사진 촬영, SNS 마케팅</td></tr>
 <tr><th scope="row">영상</th><td data-c="day">SNS 숏폼</td><td data-c="night">영상 편집, 숏폼</td></tr>
@@ -159,7 +159,7 @@ const st=$('#stage');let drag=false;const at=e=>{const r=st.getBoundingClientRec
 st.onpointerdown=e=>{if(e.button)return;drag=true;cancelAnimationFrame(raf);if(e.pointerType==='mouse'){st.setPointerCapture(e.pointerId);paint(at(e))}};st.onpointermove=e=>{if(drag)paint(at(e))};st.onpointerup=()=>{if(drag){drag=false;settle()}};st.onpointercancel=()=>drag=false;
 mode('day');paint(matchMedia('(prefers-reduced-motion:reduce)').matches?380:0);addEventListener('load',()=>{if(+t.value===0&&!drag&&R.dataset.mode==='day')setTimeout(()=>{if(+t.value===0&&R.dataset.mode==='day')glide(380,1800)},500)});addEventListener('resize',()=>paint(+t.value));
 /* 과정 찾기 */
-const W={'로고·패키지':['day','로고와 패키지'],'랜딩페이지':['day','온라인 광고와 랜딩페이지'],'캐릭터 굿즈':['day','캐릭터 굿즈'],'제품 사진':['night','제품 사진 촬영'],'인디자인':['night','인디자인'],'캘리그라피':['night','캘리그라피'],'이모티콘':['night','이모티콘 제작'],'짧은 영상':['any','숏폼'],'AI 광고':['any','AI를 활용한 광고'],'아직 모르겠어요':['none','']};
+const W={'로고·패키지':['day','로고와 패키지'],'랜딩페이지':['day','온라인 광고와 랜딩페이지'],'캐릭터 굿즈':['day','캐릭터 굿즈'],'제품 사진':['night','제품 사진 촬영'],'인디자인':['night','인디자인'],'이모티콘':['night','이모티콘 제작'],'짧은 영상':['any','숏폼'],'AI 광고':['any','AI를 활용한 광고'],'아직 모르겠어요':['none','']};
 $('#q2').innerHTML=Object.keys(W).map(k=>`<label><input type="radio" name="b" value="${k}"><span>${k}</span></label>`).join('');
 const N={day:'주간 5개월',night:'야간 6개월'},H={day:'09:00 – 16:30',night:'18:30 – 21:40'};let pick='';
 /* '으로/로'처럼 받침에 따라 달라지는 말은 쓰지 않는다 */
